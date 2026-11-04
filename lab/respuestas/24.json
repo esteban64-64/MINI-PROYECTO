@@ -1,0 +1,21 @@
+{
+  "id": "24",
+  "fecha_hora": "2026-10-21T17:26:05",
+  "experimento": "1",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.56,
+  "response": {
+    "answer": "¡Claro! Como aprendiz de software, seguramente ya conoces la diferencia entre escribir un algoritmo tradicional y dejar que el sistema \"aprenda\" por sí mismo.\n\nPara explicarte la IA (Inteligencia Artificial) de forma sencilla, voy a usar una analogía basada en tu día a día como desarrollador:\n\n### La Analogía: El \"Programa Rígido\" vs. El \"Modelo de IA\"\n\nImagina que estás construyendo dos sistemas diferentes para clasificar imágenes de gatos y perros.\n\n**1. El Enfoque Tradicional (Software Clásico):**\nEscribes un montón de reglas manuales. Le dices al ordenador:\n*   \"Si la imagen tiene orejas puntiagudas, es un perro.\"\n*   \"Si la imagen tiene bigotes, es un gato.\"\n*   \"Si el pelaje es suave, descarta lo anterior.\"\n\n**Resultado:** Funciona, pero es un dolor de mantenimiento. Si un día aparece un gato con pelaje muy rústico o un perro con orejas caídas, tu programa falla. Tienes que ir y modificar cada regla manualmente.\n\n**2. El Enfoque de IA (Aprendizaje Automático):**\nEn lugar de darle reglas, le das **datos** y le dejas \"aprender\" por sí mismo.\n*   Le muestras 10,000 fotos de gatos etiquet",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

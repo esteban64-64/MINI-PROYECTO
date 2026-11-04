@@ -1,0 +1,21 @@
+{
+  "id": "31",
+  "fecha_hora": "2026-10-21T17:27:08",
+  "experimento": "1",
+  "repeticion": 4,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.69,
+  "response": {
+    "answer": "¡Claro! Como aprendiz de software, te va a resultar muy familiar la analogía de la **diferencia entre una calculadora y un programador**.\n\nAquí tienes la explicación:\n\n### La Analogía: La Calculadora vs. El Desarrollador\n\nImagina que tienes dos herramientas para resolver un problema matemático:\n\n1.  **La Calculadora (Software Tradicional):**\n    *   **Qué hace:** Sigue instrucciones exactas y paso a paso. Si le dices \"suma 2 + 2\", ella sabe exactamente cómo sumar y te da el resultado 4.\n    *   **Limitación:** Si quieres sumar números muy grandes o hacer una operación que no has programado explícitamente, la calculadora no puede ayudarte. Ella solo sabe lo que le has enseñado a hacer (sus reglas lógicas rígidas).\n\n2.  **La Inteligencia Artificial (IA):**\n    *   **Qué es:** Es como tener un **desarrollador junior muy rápido**, pero que no tiene las instrucciones exactas escritas.\n    *   **Cómo aprende:** En lugar de decirle \"haz esto paso a paso\", le das miles de ejemplos. Por ejemplo, le muestras 10,000 fotos de gatos y 10,000 fotos de perros, y le dices: \"Aquí están los gatos, aquí están los perros\". La",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

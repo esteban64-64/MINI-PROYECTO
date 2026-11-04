@@ -1,0 +1,21 @@
+{
+  "id": "22",
+  "fecha_hora": "2026-10-21T17:19:20",
+  "experimento": "1",
+  "repeticion": 5,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.24,
+  "response": {
+    "answer": "¡Hola! Como **AI Knowledge Assistant**, voy a explicarte la Inteligencia Artificial (IA) usando una analogía que te resultará familiar si ya estás aprendiendo a programar.\n\nImagina que la **IA es un \"Programador Senior Extremely Talentoso, pero muy literal\"**.\n\nVamos a desglosarlo:\n\n### 1. El Rol: El Programador que no sabe programar (técnicamente)\nEn el desarrollo de software tradicional, tú escribes código paso a paso: *\"Si el usuario hace X, entonces haz Y\"*. El computador sigue tus instrucciones exactamente.\n\nEn la IA (específicamente el **Machine Learning** o Aprendizaje Automático), tú no le escribes las instrucciones paso a paso. En su lugar, le das **datos** y le dejas que \"aprenda\" las reglas él mismo.\n\n### 2. La Analogía del \"Estudiante\"\nImagina que quieres enseñar a un novato a clasificar fotos de gatos y perros.\n\n*   **Enfoque Tradicional (Código):** Le das al novato un manual de reglas: \"Si las orejas son puntiagudas, es un perro. Si los bigotes son largos, es un gato\". El novato sigue el manual, pero falla si la foto es borrosa.\n*   **Enfoque IA (Entrenamiento):** Le das 10,",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "16",
+  "fecha_hora": "2026-10-21T17:16:35",
+  "experimento": "exploratorio",
+  "repeticion": 4,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de ia para que lo entienda un estudiante de adso ",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.68,
+  "response": {
+    "answer": "¡Claro que sí! Vamos a explicarlo de una forma sencilla, pensada para un estudiante de ADSO (Análisis y Desarrollo de Software).\n\n### ¿Qué es la IA en pocas palabras?\n\nImagina que le estás enseñando a un perro nuevos trucos. Al principio no sabe hacer nada, pero si le das una orden y le das un premio cuando lo hace bien, poco a poco aprende.\n\n**La Inteligencia Artificial (IA) es eso, pero con computadoras.**\n\nEs básicamente la capacidad de que una máquina (una computadora) imite la inteligencia humana. No significa que la computadora \"piense\" o \"sienta\" como nosotros, pero sí puede **aprender de datos**, **reconocer patrones** y **tomar decisiones** para resolver problemas.\n\n---\n\n### ¿Cómo funciona esto desde la perspectiva de ADSO?\n\nEn tu carrera, verás que la IA no es magia, es **algoritmos y datos**. Aquí tienes la analogía del desarrollador:\n\n1.  **El \"Cerebro\" (El Algoritmo):** Es el conjunto de reglas o matemáticas que le dicen a la computadora cómo procesar la información. Es como una receta de cocina.\n2.  **Los \"Ingredientes\" (Los Datos):** La IA necesita mucha información para aprender. Si quieres que la IA reconozca gatos en fotos, le muestras miles de fotos de",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

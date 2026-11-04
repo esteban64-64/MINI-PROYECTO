@@ -1,0 +1,21 @@
+{
+  "id": "19",
+  "fecha_hora": "2026-10-21T17:19:12",
+  "experimento": "1",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.29,
+  "response": {
+    "answer": "¡Claro! Veamos la Inteligencia Artificial (IA) desde una perspectiva de programación.\n\nImagina que estás entrenando a un **estudiante de programación novato** (el modelo de IA).\n\n### La Analogía del Estudiante\n\n1.  **La Tarea:** Le pides al estudiante que \"clasifique imágenes de gatos y perros\".\n2.  **El Código Tradicional (Programación Normal):** Le explicarías las reglas: *\"Si tiene orejas puntiagudas, es un gato. Si tiene el hocico largo, es un perro. Si tiene bigotes, es un perro\"*. Le das un manual de instrucciones específico. El estudiante seguirá esas reglas ciegamente, pero si encuentras una foto de un gato siamés muy peludo, quizás se confuse.\n3.  **La IA (Aprendizaje Automático/Deep Learning):** En lugar de darles un manual de reglas, le das al estudiante miles de fotos etiquetadas (\"Esto es un gato\", \"Esto es un perro\") y le dices: *\"Intenta encontrar la patrón por ti mismo para diferenciarlos\"*.\n\n### ¿Cómo funciona el \"estudiante\" de IA?\n\nAl principio, el estudiante adivina al azar. Pero al equivocarse, tú (el sistema) le dices: *\"No, eso estaba mal, intenta ajustar tus parámetros\"*.\n\nCon el tiempo, el estudiante empieza a detect",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

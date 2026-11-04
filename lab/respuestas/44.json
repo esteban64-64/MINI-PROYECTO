@@ -1,0 +1,21 @@
+{
+  "id": "44",
+  "fecha_hora": "2026-10-21T19:22:38",
+  "experimento": "3",
+  "repeticion": 1,
+  "modelo_configurado": "poolside/laguna-s-2.1:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica qué es FastAPI, presenta tres ventajas reales y escribe un ejemplo sencillo de endpoint.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 400
+  },
+  "status": 200,
+  "segundos": 9.42,
+  "response": {
+    "answer": "FastAPI es un **framework web moderno y rápido** para construir APIs en Python. Está diseñado para ser fácil de usar, altamente rendidoso y con soporte nativo para validación de datos y documentación automática.\n\n---\n\n### ✅ Tres ventajas reales de FastAPI:\n\n1. **Alto rendimiento**:  \n   Es tan rápido como Node.js o Go gracias a su base en **Starlette** y **Pydantic**, y puede servir como backend para aplicaciones de alta exigencia.\n\n2. **Validación automática de datos con Pydantic**:  \n   Define tus modelos de datos con clases de Python y FastAPI valida automáticamente las entradas (por ejemplo, JSON), devolviendo errores claros si algo falla.\n\n3. **Documentación automática con Swagger UI y ReDoc**:  \n   Al crear endpoints, FastAPI genera automáticamente una interfaz interactiva para probar tu API sin escribir código adicional.\n\n---\n\n### 📌 Ejemplo sencillo de endpoint:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/saludo/{nombre}\")\ndef saludar(nombre: str):\n    return {\"mensaje\": f\"¡Hola, {nombre}!\"}\n```\n\n---\n\n### 🔍 Cómo probarlo:\n\n1. Guarda el código en un archivo, por ejemplo: `main.py`\n2. Instala FastAPI y un servidor ASGI como Uvicorn:\n\n   ```bash\n   pip install fastapi uvicorn\n   ```\n\n3. Ejecuta el servidor:\n\n   ```bash\n   uvicorn main:app --reload\n   ```\n\n4. Abre en tu navegador:  ",
+    "model": "poolside/laguna-s-2.1:free"
+  }
+}

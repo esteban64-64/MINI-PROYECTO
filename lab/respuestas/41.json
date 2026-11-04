@@ -1,0 +1,21 @@
+{
+  "id": "41",
+  "fecha_hora": "2026-10-21T19:14:08",
+  "experimento": "3",
+  "repeticion": 1,
+  "modelo_configurado": "poolside/laguna-s-2.1:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica qué es FastAPI, presenta tres ventajas reales y escribe un ejemplo sencillo de endpoint.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 400
+  },
+  "status": 200,
+  "segundos": 10.68,
+  "response": {
+    "answer": "FastAPI es un framework web moderno y rápido (de ahí su nombre) para construir APIs con Python. Está basado en estándares recientes de Python como type hints y permite crear servicios web de forma sencilla y eficiente.\n\n**Tres ventajas reales de FastAPI:**\n\n1. **Alta velocidad**: Es uno de los frameworks más rápidos de Python, gracias a su base en Starlette y Pydantic, lo que lo hace ideal para aplicaciones que requieren buen rendimiento.\n\n2. **Validación automática de datos**: Usa Pydantic para validar automáticamente los datos de entrada (como JSON) según los tipos definidos, reduciendo errores y ahorrando tiempo de desarrollo.\n\n3. **Documentación automática**: Genera documentación interactiva de la API automáticamente (con Swagger UI y ReDoc), lo que facilita mucho las pruebas y el uso de los endpoints.\n\n**Ejemplo sencillo de endpoint:**\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/saludo/{nombre}\")\ndef saludar(nombre: str):\n    return {\"mensaje\": f\"¡Hola, {nombre}!\"}\n```\n\nEste endpoint responde a una petición GET en la ruta `/saludo/` seguida de un nombre, y devuelve un mensaje de saludo en formato JSON. Por ejemplo, si visitas `/saludo/Juan`, obtienes:\n\n```json\n{\"mensaje\": \"¡Hola, Juan!\"}\n```",
+    "model": "poolside/laguna-s-2.1:free"
+  }
+}

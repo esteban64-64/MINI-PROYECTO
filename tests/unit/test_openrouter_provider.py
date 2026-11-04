@@ -41,6 +41,20 @@ async def test_success_extracts_content_and_sends_payload():
 
 
 @pytest.mark.asyncio
+async def test_disable_reasoning_adds_reasoning_flag():
+    seen = {}
+
+    def handler(request):
+        seen["json"] = request.read().replace(b" ", b"")
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    provider = make_provider(handler)
+    provider.disable_reasoning = True
+    await provider.generate(MESSAGES)
+    assert b'"reasoning":{"enabled":false}' in seen["json"]
+
+
+@pytest.mark.asyncio
 async def test_timeout_raises_controlled_error():
     def handler(request):
         raise httpx.ReadTimeout("timeout", request=request)

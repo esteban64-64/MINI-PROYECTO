@@ -1,0 +1,21 @@
+{
+  "id": "34",
+  "fecha_hora": "2026-10-21T19:01:33",
+  "experimento": "1",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.48,
+  "response": {
+    "answer": "¡Claro! Como aprendiz de software, probablemente ya conozcas la diferencia entre escribir un script rígido y crear una aplicación flexible.\n\nPara explicarte la Inteligencia Artificial (IA) de forma sencilla, voy a usar una analogía basada en el **desarrollo de software**:\n\n### La Analogía: El Script vs. El Modelo de IA\n\nImagina que estás construyendo dos tipos de sistemas:\n\n**1. El Software Tradicional (El Script)**\nEscribes un código con una lógica explícita: *\"Si el usuario hace X, entonces muestra Y\"*. El programa sigue tus instrucciones paso a paso. Si quieres cambiar el comportamiento, tienes que ir al código, modificar la lógica y volver a compilar.\n*   **Analogía:** Es como tener una receta de cocina escrita paso a paso. Si te falta un ingrediente o el horno tiene una temperatura diferente, la receta falla porque no \"sabe\" adaptarse, solo ejecuta lo que le dijiste.\n\n**2. La Inteligencia Artificial (El Modelo)**\nEn lugar de decirle al programa *cómo* resolver un problema, le das ejemplos y le dejas que encuentre las reglas por sí mismo. Le muestras miles de fotos de gatos y le dices \"esto es un gato\". El sistema analiza los datos, encuentra patrones (orejas puntiagudas, bigotes, forma de los ojos) y construye su propia \"",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

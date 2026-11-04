@@ -1,0 +1,21 @@
+{
+  "id": "02",
+  "fecha_hora": "2026-10-21T16:08:04",
+  "experimento": "0",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": " explica que es una api rest con un ejemplo educativo.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.66,
+  "response": {
+    "answer": "¡Claro! Como **Asistente de Conocimiento Educativo**, te explicaré qué es una API REST de forma sencilla.\n\n### 📚 ¿Qué es una API REST?\n\nImagina que una **API** es un **mesero** en un restaurante y **REST** son las **reglas** de cómo debe comportarse ese mesero.\n\n1.  **API (Interfaz de Programación de Aplicaciones):** Es un \"puente\" que permite que dos programas de computadora se hablen entre sí.\n2.  **REST (Representational State Transfer):** Es un conjunto de reglas (estándar) que el mesero (la API) debe seguir para servir la comida (los datos) de la manera más eficiente posible.\n\n### 🍽️ El Ejemplo del Restaurante\n\nPara entenderlo, imaginemos que quieres pedir comida en un restaurante:\n\n*   **Tú (El Cliente):** Quieres una hamburguesa. No puedes entrar a la cocina y cocinarla tú mismo; necesitas pedirla a alguien que sepa cocinar.\n*   **El Mesero (La API):** Es el intermediario. Toma tu pedido y lleva la orden a la cocina.\n*   **La Cocina (El Servidor):** Es donde se guardan los datos y la lógica. Ahí se \"cocina\" la información.\n*   **El Pedido (La Solicitud /",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

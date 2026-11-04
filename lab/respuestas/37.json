@@ -1,0 +1,21 @@
+{
+  "id": "37",
+  "fecha_hora": "2026-10-21T19:03:27",
+  "experimento": "2",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica los componentes de una API REST, con ejemplo de request y response, diferencias entre GET y POST y buenas prácticas.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 500
+  },
+  "status": 200,
+  "segundos": 5.49,
+  "response": {
+    "answer": "¡Claro! Como **AI Knowledge Assistant**, te explico los componentes clave de una API REST de forma sencilla.\n\n### 1. ¿Qué es una API REST?\nImagina una **API** como un camarero en un restaurante. Tú (el cliente) le pides algo al **cocina** (el servidor), y el camarero te trae el plato. REST son las \"reglas\" que ese camarero sigue para que todo funcione bien.\n\n### 2. Los Componentes Principales\n\nUna petición (request) y respuesta (response) en REST tienen estas partes:\n\n#### A. Endpoint (Punto final)\nEs la dirección específica donde vive el recurso. No es solo una URL, es la combinación de la base + el recurso.\n*   **Ejemplo:** `https://api.estudiantes.com/v1/estudiantes`\n    *   `https://api.estudiantes.com` : La base.\n    *   `/v1/estudiantes` : El recurso específico (estudiantes en la versión 1).\n\n#### B. Método HTTP (Verb)\nIndica qué acción quieres hacer. Los más comunes son:\n*   **GET:** Leer/Obtener datos.\n*   **POST:** Crear nuevos datos.\n*   **PUT/PATCH:** Actualizar datos.\n*   **DELETE:** Borrar datos.\n\n#### C. Headers (Cabeceras)\nSon \"etiquetas\" que acompañan la petición. Llegan información importante como el formato de datos (JSON), tokens de seguridad o el tipo de contenido.\n*   **Ejemplo común:** `Content-Type: application/json` (dice: \"Los datos vienen en formato JSON\").\n\n#### D. Body (Cuerpo)\nEs el contenido que envías al servidor. Solo se usa en peticiones que crean o modifican datos (POST, PUT). Contiene los datos en formato JSON o XML.\n\n#### E. Status Code (Código de Estado)\nEs el \"resumen\" que el servidor te devuelve al final de la respuesta para saber si todo fue bien.\n*   **200 OK:** Todo bien, te traigo los datos.\n*   **201 Created:** Se creó un nuevo recurso con éxito.\n*   **404 Not Found:** La URL o recurso no existe.\n*   **401 Unauthorized:** No tienes permiso (falta login).\n*   **",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "13",
+  "fecha_hora": "2026-10-21T17:16:19",
+  "experimento": "exploratorio",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de ia para que lo entienda un estudiante de adso ",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.82,
+  "response": {
+    "answer": "¡Claro! Imagina que **IA (Inteligencia Artificial)** es como tener un compañero de estudio súper inteligente y rápido que nunca se cansa.\n\nPara que lo entiendas fácil, rompamos el concepto en tres partes:\n\n### 1. ¿Qué es realmente?\nLa IA no es que una computadora \"piense\" como un humano (con sentimientos ni conciencia). Lo que hace es **procesar información** para encontrar patrones y tomar decisiones.\n\n**El ejemplo del estudiante:**\nImagina que tienes que memorizar las fechas de todas las batallas de la historia. Tú puedes estudiar y memorizarlas, pero tardas tiempo. La IA es como tener una **biblioteca gigante** que, en segundos, te dice: *\"La Batalla de Hastings fue en 1066, y la Batalla de Waterloo en 1815\"*, y además puede relacionar por qué una afectó a la otra.\n\n### 2. ¿Cómo funciona? (La clave: Los Datos)\nLa IA aprende de ejemplos, igual que tú aprendiste a andar en bicicleta o a cocinar. No nace sabiendo; le \"enseñamos\" datos.\n\n*   **Ejemplo sencillo:** Para que una IA reconozca gatos en fotos, le mostramos miles de fotos de gatos y miles de fotos que no son gatos. Después de ver millones, la IA aprende a decir: *\"Ah, este tiene",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

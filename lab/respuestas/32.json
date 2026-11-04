@@ -1,0 +1,21 @@
+{
+  "id": "32",
+  "fecha_hora": "2026-10-21T17:27:12",
+  "experimento": "1",
+  "repeticion": 5,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.29,
+  "response": {
+    "answer": "¡Claro! Imagina que la **Inteligencia Artificial (IA)** es como un **estudiante muy aplicado, pero sin experiencia real**.\n\nAquí tienes la analogía desglosada:\n\n### 1. El \"Estudiante\" (El Modelo de IA)\nImagina que tienes un estudiante brillante, pero que ha pasado toda su vida leyendo libros en una biblioteca gigante. Ese estudiante (el modelo de IA) no ha *vivido* las experiencias que describe, pero ha leído sobre millones de ellas.\n\n*   **Lo bueno:** Puede resumir un libro complejo en segundos o escribir un poema en el estilo de Shakespeare porque ha \"leído\" miles de poemas.\n*   **El límite:** Si le pides que te recomiende un restaurante basándose en \"experiencia personal\", fallará estrepitosamente. No ha *probado* la comida, solo ha leído las reseñas.\n\n### 2. El \"Aprendizaje\" (El Entrenamiento)\n¿Cómo se vuelve inteligente este estudiante?\n*   **Aprendizaje Supervisado (Clases magistrales):** Le das al estudiante un montón de problemas resueltos. Por ejemplo: \"Aquí tienes 10,000 fotos de gatos y 10,000 fotos de perros, con la etiqueta correcta en cada una\". El estudiante aprende a distinguir las características (ore",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

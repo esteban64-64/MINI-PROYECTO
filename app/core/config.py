@@ -12,6 +12,7 @@ class Settings:
     openrouter_model: str
     openrouter_base_url: str
     openrouter_timeout: float
+    openrouter_disable_reasoning: bool
 
 
 def get_settings() -> Settings:
@@ -22,4 +23,7 @@ def get_settings() -> Settings:
             "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"
         ),
         openrouter_timeout=float(os.getenv("OPENROUTER_TIMEOUT", "30")),
+        openrouter_disable_reasoning=os.getenv(
+            "OPENROUTER_DISABLE_REASONING", "false"
+        ).lower() in ("1", "true", "yes"),
     )

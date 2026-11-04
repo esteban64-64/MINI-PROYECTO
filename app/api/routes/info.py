@@ -9,6 +9,7 @@ class InfoResponse(BaseModel):
     environment: str
     llm_enabled: bool
     model: str
+    reasoning_disabled: bool
 
 router = APIRouter(prefix="/api/v1/info", tags=["info"])
 
@@ -21,4 +22,5 @@ async def info() -> InfoResponse:
         environment="development",
         llm_enabled=bool(settings.openrouter_api_key),
         model=settings.openrouter_model,
+        reasoning_disabled=settings.openrouter_disable_reasoning,
     )

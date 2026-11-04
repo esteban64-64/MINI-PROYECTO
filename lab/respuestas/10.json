@@ -1,0 +1,21 @@
+{
+  "id": "10",
+  "fecha_hora": "2026-10-21T17:13:08",
+  "experimento": "exploratorio",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de la ia usando una analogia comprensible para un estudiante de software ",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.12,
+  "response": {
+    "answer": "¡Claro! Imagina que la Inteligencia Artificial (IA) es como un **estudiante de intercambio** muy inteligente, pero con una particularidad: **no nace sabiendo nada, pero puede aprender cualquier cosa si se le enseña de la manera correcta**.\n\nAquí tienes la analogía desglosada para que te quede perfecto:\n\n### 1. El cerebro (La Arquitectura)\nTodo estudiante necesita una estructura. En la IA, esto serían los **modelos** (como redes neuronales). Piensa en ello como el \"cerebro\" del estudiante: tiene capas de procesamiento que le permiten recibir información, procesarla y dar una salida.\n\n### 2. El aprendizaje (El Entrenamiento)\nAquí es donde está la magia. Un estudiante normal va a la escuela y aprende cosas nuevas poco a poco. La IA hace lo mismo, pero a escala masiva.\n\n*   **¿Cómo aprende?** Le damos millones de ejemplos.\n*   **El ejemplo:** Si queremos que la IA reconozca gatos en fotos, le mostramos 10,000 fotos. Algunas tienen gatos, otras no. Al principio, la IA adivina al azar (como un niño pequeño). Pero corregimos sus errores: \"No, eso no es un gato, es un sofá\".\n*   **El resultado:** Después de millones de correcciones, la IA \"ap",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

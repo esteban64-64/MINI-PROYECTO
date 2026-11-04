@@ -12,12 +12,14 @@ class OpenRouterProvider:
         model: str,
         base_url: str,
         timeout: float = 30.0,
+        disable_reasoning: bool = False,
         transport: httpx.AsyncBaseTransport | None = None,
     ):
         self.api_key = api_key
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.disable_reasoning = disable_reasoning
         # Permite inyectar un MockTransport en pruebas sin consumo externo
         self.transport = transport
 
@@ -43,6 +45,9 @@ class OpenRouterProvider:
             "max_tokens": max_tokens,
             "stream": False,
         }
+        if self.disable_reasoning:
+            # Evita que los modelos de razonamiento gasten max_tokens antes de responder
+            payload["reasoning"] = {"enabled": False}
 
         try:
             async with httpx.AsyncClient(

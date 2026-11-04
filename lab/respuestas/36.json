@@ -1,0 +1,21 @@
+{
+  "id": "36",
+  "fecha_hora": "2026-10-21T19:03:19",
+  "experimento": "2",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica los componentes de una API REST, con ejemplo de request y response, diferencias entre GET y POST y buenas prácticas.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 150
+  },
+  "status": 200,
+  "segundos": 3.85,
+  "response": {
+    "answer": "¡Claro! Como asistente de conocimiento en tecnología, te explico los componentes fundamentales de una API REST de manera sencilla.\n\n## 📡 ¿Qué es una API REST?\n\n**REST** (Representational State Transfer) es un estilo arquitectónico para diseñar redes de software. Piénsalo como un **menú de restaurante**: tú (el cliente) miras el menú (la API), pides lo que quieres y el camarero (el servidor) te trae la comida.\n\n## 🧩 Componentes principales de una API REST\n\n1. **Recursos (Resources)**: Son los \"objetos\" o datos que manejas (usuarios, productos, pedidos). Se identifican",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

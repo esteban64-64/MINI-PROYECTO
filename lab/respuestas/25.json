@@ -1,0 +1,21 @@
+{
+  "id": "25",
+  "fecha_hora": "2026-10-21T17:26:07",
+  "experimento": "1",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.93,
+  "response": {
+    "answer": "¡Claro! Como aprendiz de software, seguramente ya conoces la diferencia entre escribir un algoritmo tradicional y dejar que el sistema \"aprenda\" por sí mismo.\n\nPara explicarte la IA de forma sencilla, voy a usar una analogía basada en tu día a día como desarrollador:\n\n### La analogía: El \"Programa vs. El Aprendiz\"\n\nImagina que tienes dos formas de resolver un problema de software:\n\n**1. El Enfoque Tradicional (Algoritmos Clásicos):**\nEscribes un código con instrucciones explícitas. Le dices al ordenador exactamente qué hacer en cada paso.\n*   *Ejemplo:* Quieres un programa que identifique si una foto contiene un gato.\n*   *Tu código:* \"Si el pixel es naranja y tiene orejas puntiagudas, es un gato. Si no, no lo es\".\n*   *Problema:* La vida real es compleja. ¿Y si el gato está de perfil? ¿Y si la luz es tenue? Tendrías que escribir miles de reglas para cubrir todos los casos, y el código se volvería un \"spaghetti code\" inmanejable.\n\n**2. La IA (Aprendizaje Automático / Machine Learning):**\nEn lugar de escribir las reglas tú, le das al ordenador **muchos ejemplos** y le dejas que encuentre las reglas por sí mismo.\n*  ",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

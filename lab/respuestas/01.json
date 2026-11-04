@@ -1,0 +1,21 @@
+{
+  "id": "01",
+  "fecha_hora": "2026-10-21T16:07:58",
+  "experimento": "0",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": " explica que es una api rest con un ejemplo educativo.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 5.65,
+  "response": {
+    "answer": "¡Claro! Voy a explicarte qué es una **API REST** de una forma sencilla.\n\n### ¿Qué es una API REST?\n\nImagina que una **API** es un **mesero** en un restaurante y **REST** son las **reglas** de cómo funciona el servicio.\n\n1.  **API (Interfaz de Programación de Aplicaciones):** Es un \"puente\" que permite que dos programas de computadora se hablen entre sí.\n2.  **REST (Representational State Transfer):** Es un conjunto de reglas (estándar) que ese puente debe seguir para funcionar bien.\n\n### El ejemplo del Restaurante\n\nPara entender REST, imagina que quieres comer en un restaurante:\n\n*   **Tú (El Cliente):** Querés una hamburguesa. No puedes entrar a la cocina y empezar a cocinar tú mismo (eso sería peligroso y caótico).\n*   **El Mesero (La API):** Es el intermediario. Su trabajo es llevar tus pedidos a la cocina y traer la comida lista a tu mesa.\n*   **Las Reglas REST (El Menú):** Para pedir, sigues un protocolo ordenado:\n    1.  Miras el **menú** (los endpoints disponibles).\n    2.  Usas un **lápiz** (el método HTTP, como GET o POST) para marcar qué quieres.\n    3.  El mesero lleva tu",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

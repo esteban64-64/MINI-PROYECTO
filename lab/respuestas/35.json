@@ -1,0 +1,21 @@
+{
+  "id": "35",
+  "fecha_hora": "2026-10-21T19:03:05",
+  "experimento": "2",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica los componentes de una API REST, con ejemplo de request y response, diferencias entre GET y POST y buenas prácticas.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 50
+  },
+  "status": 200,
+  "segundos": 1.51,
+  "response": {
+    "answer": "¡Claro! Como asistente de conocimiento en tecnología, te explico los componentes clave de una API REST de manera sencilla.\n\n## 📡 ¿Qué es una API REST?\n\n**REST** (Representational State Transfer) es un",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

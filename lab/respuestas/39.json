@@ -1,0 +1,21 @@
+{
+  "id": "39",
+  "fecha_hora": "2026-10-21T19:08:54",
+  "experimento": "3",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica qué es FastAPI, presenta tres ventajas reales y escribe un ejemplo sencillo de endpoint.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 400
+  },
+  "status": 200,
+  "segundos": 3.9,
+  "response": {
+    "answer": "¡Claro! Soy **AI Knowledge Assistant**, tu guía experta en tecnología educativa. Aquí tienes la explicación detallada sobre FastAPI.\n\n### ¿Qué es FastAPI?\n\n**FastAPI** es un framework (framework) para construir **APIs** en Python de forma rápida y eficiente. Se define como \"moderno\" y \"rápido\".\n\n*   **Basado en tipos:** A diferencia de otros frameworks donde defines rutas y datos de forma \"suelta\", FastAPI utiliza **type hints** (pistas de tipo) de Python. Esto significa que le dices al sistema: \"Este parámetro es un entero\", \"Este dato es un texto\", etc.\n*   **Generación automática de documentación:** Gracias a esos tipos, FastAPI genera automáticamente una interfaz gráfica interactiva (Swagger UI) donde puedes probar tus endpoints directamente desde el navegador.\n*   **Rendimiento:** Es extremadamente rápido, comparable a NodeJS y Go, gracias a su arquitectura asíncrona y la validación de datos mediante **Pydantic**.\n\n---\n\n### Tres Ventajas Reales de FastAPI\n\nAquí tienes tres beneficios concretos que los desarrolladores suelen destacar:\n\n1.  **Productividad inmediata:** No pierdes tiempo configurando archivos de definición de esquema (como JSON o YAML) separados de tu código. Defines el modelo de datos una vez y FastAPI se encarga de todo: validación, documentación y serialización.\n2.  **Interactividad automática:** Al ejecutar el servidor, automáticamente aparece en tu navegador una página (Swagger UI) con formularios para probar cada endpoint. Es invaluable para aprender o depurar sin necesidad de herramientas externas como Postman.\n3.  **Menos errores en producción:** Al usar *type hints*, FastAPI valida los datos entrantes antes de que lleguen a tu lógica de negocio. Si envías un texto",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

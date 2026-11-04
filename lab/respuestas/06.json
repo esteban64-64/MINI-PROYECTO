@@ -1,0 +1,21 @@
+{
+  "id": "06",
+  "fecha_hora": "2026-10-21T16:44:46",
+  "experimento": "exploratorio",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": " explica que es una api rest con un ejemplo educativo.",
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "max_tokens": 600
+  },
+  "status": 200,
+  "segundos": 6.41,
+  "response": {
+    "answer": "¡Claro! Como **AI Knowledge Assistant**, te explico qué es una API REST de una forma sencilla.\n\n### ¿Qué es una API REST?\n\nImagina que una **API** es un **menú** en un restaurante. El restaurante es el **servidor** (donde están los datos y la lógica), y tú eres el **cliente**.\n\nEl **REST** son las reglas de cómo pedir cosas en ese restaurante. No puedes entrar a la cocina y empezar a cocinar tú mismo; tienes que seguir un protocolo para pedir lo que quieres.\n\n### Los 4 pasos básicos (como pedir en un restaurante):\n\n1.  **GET (El Mesero):** Pides información. Ejemplo: \"¿Me trae la carta?\" (Obtienes una lista de platos).\n2.  **POST (El Chef):** Agregas algo nuevo. Ejemplo: \"Quiero pedir una pizza nueva\". El chef la crea.\n3.  **PUT (El Cocinero):** Modificas algo que ya existe. Ejemplo: \"Cambia el queso de la pizza por pepperoni\".\n4.  **DELETE (El Limpiador):** Quitas algo. Ejemplo: \"Quiero cancelar mi pedido\".\n\n---\n\n### Ejemplo Educativo: Una Agenda de Contactos\n\nVamos a imaginar una API REST simple para una agenda de teléfonos. Usaremos la dirección web (URL) para hacer las acciones.\n\n#### 1. Obtener la lista de contactos (GET)\n**URL:** `https://api.agenda.com/contactos`\n\nCuando haces un petición `GET`, la API te devuelve un listado. En JSON (un formato de datos legible para computadoras) se vería así:\n\n```json\n[\n  {\n    \"id\": 1,\n    \"nombre\": \"Ana\",\n    \"telefono\": \"555-1234\"\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Carlos\",\n    \"telefono\": \"555-5678\"\n  }\n]\n```\n*Significado: \"Dame todos los contactos guardados\".*\n\n#### 2. Agregar un nuevo contacto (POST)\n**URL:** `https://api.agenda.com/contactos`\n\nAquí envías datos nuevos. Imagina que envías esto por detrás de escena:\n\n```json\n{\n  \"nombre\": \"Beatriz\",\n  \"telefono\": \"555-9090\"\n}\n```\n*Significado: \"Hola, por favor guarda a Beatriz en la agenda\".* La API responde: \"Perfecto, Beatriz ha sido agregada\".\n\n#### 3. Actualizar un contacto (PUT)\n**URL:** `https://api.agenda.com/contactos/1`\n\nSupongamos que quieres cambiar el teléfono de Ana (que tiene el ID 1).",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

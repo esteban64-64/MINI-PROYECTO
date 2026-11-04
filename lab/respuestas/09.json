@@ -1,0 +1,21 @@
+{
+  "id": "09",
+  "fecha_hora": "2026-10-21T17:13:05",
+  "experimento": "exploratorio",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de la ia usando una analogia comprensible para un estudiante de software ",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.17,
+  "response": {
+    "answer": "¡Claro! Imagina que la Inteligencia Artificial (IA) es como un **estudiante de intercambio** muy inteligente, pero con una particularidad: **no nace sabiendo nada, pero puede aprender cualquier cosa si se le enseña de la manera correcta**.\n\nAquí tienes la analogía desglosada para que te quede perfecto:\n\n### 1. El cerebro (La Arquitectura)\nTodo estudiante necesita un cerebro para procesar información. En la IA, ese \"cerebro\" son los **modelos matemáticos** (como las Redes Neuronales).\n*   **Para un programador:** Piénsalo como una estructura de código compleja, llena de capas y pesos, diseñada para reconocer patrones.\n\n### 2. Los datos (Los libros y apuntes)\nUn estudiante inteligente necesita material de estudio. Para la IA, esos son los **datos**.\n*   Si quieres que la IA sepa reconocer gatos, le das millones de fotos de gatos.\n*   Si quieres que escriba poesía, le das miles de poemas.\n*   **El truco:** La IA no \"entiende\" un gato como tú o yo; simplemente aprende a asociar ciertos patrones de píxeles con la palabra \"gato\".\n\n### 3. El aprendizaje (Estudiar)\nAquí es donde está la magia. El estudiante de IA pasa por un proceso llamado **Entrenamiento (Training",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

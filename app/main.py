@@ -7,6 +7,7 @@ app = FastAPI(
     title="AI Knowledge Assistant",
     description="API educativa con integración LLM vía OpenRouter.",
     version="0.2.0",
+    swagger_ui_parameters={"displayRequestDuration": True},
 )
 
 app.include_router(health_router)

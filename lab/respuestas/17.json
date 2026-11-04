@@ -1,0 +1,21 @@
+{
+  "id": "17",
+  "fecha_hora": "2026-10-21T17:16:38",
+  "experimento": "exploratorio",
+  "repeticion": 5,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de ia para que lo entienda un estudiante de adso ",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.13,
+  "response": {
+    "answer": "¡Claro que sí! Imagina que estás en un laboratorio de tecnología y tienes un asistente muy inteligente al lado.\n\nAquí tienes una explicación sencilla para un estudiante de ADSO (Análisis y Desarrollo de Software):\n\n### ¿Qué es la IA (Inteligencia Artificial)?\n\nEn pocas palabras, la IA es **la capacidad de una máquina para imitar la inteligencia humana**.\n\nNo significa que la computadora \"piense\" como nosotros con sentimientos o conciencia, pero sí puede **aprender de datos**, **reconocer patrones** y **tomar decisiones** para resolver problemas.\n\n---\n\n### Para que lo entiendas mejor: La diferencia clave\n\nImagina que le enseñas a un computador a reconocer gatos:\n\n1.  **Programación Tradicional (Antigua):** Le das un manual de instrucciones: \"Si tiene orejas puntiagudas, bigotes y ojos pequeños, entonces es un gato\". El computador busca esas características exactas. Si el gato está oscuro o de lado, el computador se confunde.\n2.  **Inteligencia Artificial (Moderna):** Le muestras mil fotos de gatos y mil fotos de cosas que no son gatos. El computador **aprende por sí mismo** qué tiene en común un gato (patrones). Ahora, si le muestras una foto nueva que nunca ha visto, él dice: \"¡Ese es un gato!\" basándose en lo que",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

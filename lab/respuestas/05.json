@@ -1,0 +1,33 @@
+{
+  "id": "05",
+  "fecha_hora": "2026-10-21T16:17:28",
+  "experimento": "0",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "pregunta valida",
+    "temperature": -1.0,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 422,
+  "segundos": 0.0,
+  "response": {
+    "detail": [
+      {
+        "type": "greater_than_equal",
+        "loc": [
+          "body",
+          "temperature"
+        ],
+        "msg": "Input should be greater than or equal to 0",
+        "input": -1.0,
+        "ctx": {
+          "ge": 0.0
+        }
+      }
+    ]
+  }
+}

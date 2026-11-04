@@ -1,0 +1,21 @@
+{
+  "id": "21",
+  "fecha_hora": "2026-10-21T17:19:18",
+  "experimento": "1",
+  "repeticion": 4,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.2,
+  "response": {
+    "answer": "¡Hola! Como *AI Knowledge Assistant*, tu quisqueya tendrá esta tarea. Para alguien que está aprendiendo a programar, la mejor forma de entender la Inteligencia Artificial (IA) es pensar en ella como un **programador \"lazy\" pero súper eficiente**.\n\nAquí te explico la analogía:\n\n### 1. El enfoque tradicional (Programación Clásica)\nImagina que quieres que una computadora tradicional te ayude a organizar una lista de tareas pendientes.\n\n*   **Tú (el programador):** Tienes que escribir las instrucciones paso a paso.\n*   **La computadora:** Hace exactamente lo que le dices.\n    *   Si le dices: \"Si la tarea tiene 'urgente', ponla al frente\", la computadora lo hará.\n    *   Pero si aparece una tarea nueva que no tenías contemplada en tu código, la computadora se \"queda paralizada\" o falla porque no tiene la lógica para manejarla.\n\n**En resumen:** En la programación tradicional, **tú le enseñas a la máquina cómo resolver un problema**. Le das el \"cómo\".\n\n---\n\n### 2. La IA (Aprendizaje Automático / Machine Learning)\nAhora, imagina la IA como un aprendiz de software que tiene mucha **disponibilidad** pero necesita **\"ver ejemplos\"** para aprender.\n\n*   **Tú (el experto):** En lugar",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

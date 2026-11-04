@@ -1,0 +1,21 @@
+{
+  "id": "03",
+  "fecha_hora": "2026-10-21T16:08:07",
+  "experimento": "0",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": " explica que es una api rest con un ejemplo educativo.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.49,
+  "response": {
+    "answer": "¡Claro! Como **Asistente de Conocimiento Educativo en Tecnología**, te explico qué es una API REST de forma sencilla.\n\n### ¿Qué es una API REST?\n\nImagina que una **API** es un **menú** en un restaurante. El menú te ofrece una lista de platos que puedes pedir. La **REST** son las reglas de cómo debes hacer el pedido para que la cocina pueda entenderlo y servirte el plato correcto.\n\nEn términos técnicos, **REST (Representational State Transfer)** es un estilo de arquitectura que define un conjunto de reglas para crear servicios web que sean **fáciles de escalar, rápidos y universales**. Lo más importante es que utiliza los métodos estándar de HTTP para comunicarse.\n\n---\n\n### El Ejemplo Educativo: La Tienda de Juguetes\n\nPara entenderlo mejor, imaginemos una tienda de juguetes en línea.\n\n#### 1. Los Personajes:\n*   **Tú (El Cliente):** Quieres comprar un juguete.\n*   **La Aplicación (Tu Celular o Navegador):** Donde ves los juguetes.\n*   **El Servidor (La Cocina/Almacén):** Donde están guardados todos los juguetes y la información.\n\n#### 2. Los Métodos \"REST\" (Cómo haces el pedido)\n\nEn una API REST, usamos verbos HTTP para decirle al servidor qué quer",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

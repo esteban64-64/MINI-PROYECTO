@@ -1,0 +1,21 @@
+{
+  "id": "43",
+  "fecha_hora": "2026-10-21T19:14:19",
+  "experimento": "3",
+  "repeticion": 3,
+  "modelo_configurado": "poolside/laguna-s-2.1:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica qué es FastAPI, presenta tres ventajas reales y escribe un ejemplo sencillo de endpoint.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 400
+  },
+  "status": 200,
+  "segundos": 12.04,
+  "response": {
+    "answer": "FastAPI es un framework web moderno y ligero para construir APIs con Python. Está diseñado para ser rápido tanto en desarrollo como en ejecución, y se basa en las últimas funcionalidades del lenguaje, como las anotaciones de tipo (type hints).\n\n### Tres ventajas reales de FastAPI\n\n1. **Alta velocidad de desarrollo**  \n   Permite crear endpoints de forma muy rápida gracias a su sintaxis basada en funciones y el uso de anotaciones de tipo. Además, genera automáticamente la documentación de la API con Swagger UI y Redoc.\n\n2. **Rendimiento muy alto**  \n   Es uno de los frameworks más rápidos disponibles en Python, gracias a su base en Starlette y Pydantic. Puede competir con frameworks de lenguajes como Go o Node.js en términos de velocidad.\n\n3. **Soporte integrado para validación de datos**  \n   Usa Pydantic para validar automáticamente los datos de entrada (por ejemplo, JSON recibido en una petición), lo que reduce errores y mejora la calidad del código.\n\n---\n\n### Ejemplo sencillo de endpoint\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/saludo/{nombre}\")\ndef saludar(nombre: str):\n    return {\"mensaje\": f\"¡Hola, {nombre}!\"}\n```\n\nEste endpoint responde a una petición GET en la ruta `/saludo/tu_nombre` y devuelve un mensaje de saludo en formato JSON.\n\n---\n\n### Cómo probarlo\n\n1. Guarda el",
+    "model": "poolside/laguna-s-2.1:free"
+  }
+}

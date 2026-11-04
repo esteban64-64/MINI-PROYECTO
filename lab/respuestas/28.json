@@ -1,0 +1,21 @@
+{
+  "id": "28",
+  "fecha_hora": "2026-10-21T17:26:55",
+  "experimento": "1",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.2,
+  "response": {
+    "answer": "¡Claro! Como asistente de IA, me encanta usar analogías para explicar conceptos técnicos.\n\nImagina que **la IA es como un nuevo pasante muy entusiasta pero un poco torpe**.\n\nAquí tienes la desglose de la analogía:\n\n### 1. El Pasante (El Modelo de IA)\nAl igual que un pasante recién contratado, la IA no nace sabiendo todo. Empieza desde cero. Tiene mucha energía y ganas de ayudar, pero carece de experiencia práctica.\n\n### 2. El Manual de Instrucciones (Los Datos de Entrenamiento)\nAntes de que el pasante pueda trabajar, le das un manual gigante. En el caso de la IA, ese manual son **millones de ejemplos**: libros, artículos, código fuente, imágenes, etc.\n*   **Ejemplo:** Si quieres que la IA escriba código, le das como manual miles de repositorios de GitHub.\n\n### 3. El Aprendizaje (El Entrenamiento)\nEl pasante lee el manual y empieza a practicar. Al principio comete muchos errores (imagina que intenta escribir una función y rompe el sistema).\n*   **El proceso:** Le das retroalimentación. \"No, eso no era correcto\", o \"Buen intento, pero mira este error\".\n*   Con el tiempo, el pasante empieza a reconocer patrones. Aprende que si ves `if (",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

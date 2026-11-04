@@ -20,6 +20,7 @@ def get_assistant_service() -> AssistantService:
         model=settings.openrouter_model,
         base_url=settings.openrouter_base_url,
         timeout=settings.openrouter_timeout,
+        disable_reasoning=settings.openrouter_disable_reasoning,
     )
     return AssistantService(provider)
 

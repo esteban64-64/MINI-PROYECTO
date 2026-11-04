@@ -1,0 +1,21 @@
+{
+  "id": "30",
+  "fecha_hora": "2026-10-21T17:26:58",
+  "experimento": "1",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica el concepto de IA usando una analogía comprensible para un aprendiz de software.",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 10.17,
+  "response": {
+    "answer": "¡Claro que sí! Como asistente de IA para aprendices de software, me encanta usar analogías para desglosar conceptos técnicos.\n\nImagina que la **Inteligencia Artificial (IA)** es como un **coche autónomo**.\n\nAquí te explico la analogía paso a paso:\n\n### 1. El \"Cerebro\" vs. El \"Coche\"\n*   **Software Tradicional:** Es como un coche controlado remotamente. El programador escribe cada línea de código: \"Si el semáforo es rojo, frena. Si es verde, acelera\". El software sigue esas instrucciones exactas, punto por punto. Es predecible, pero rígido.\n*   **IA:** Es el coche **autónomo**. No le has dicho exactamente qué hacer en cada situación. En su lugar, le has dado un objetivo: \"Llegar a la destino sin chocar\". El coche usa sensores (cámaras, lidar) para entender el mundo y toma sus propias decisiones para alcanzar ese objetivo.\n\n### 2. ¿Cómo \"aprende\" el coche? (Machine Learning)\nAquí es donde entra el aprendizaje. Para que el coche conduzca solo, no le enseñamos el código de la conducción. Le mostramos **millones de videos** de gente conduciendo bien y mal.\n\n*   **El proceso:** El coche analiza esos videos, encuentra patron",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

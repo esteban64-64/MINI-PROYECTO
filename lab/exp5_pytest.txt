@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\esteb\Documents\ai M\MINI-PROYECTO\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\esteb\Documents\ai M\MINI-PROYECTO
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 19 items
+
+tests/integration/test_api.py::test_health_endpoint PASSED               [  5%]
+tests/integration/test_api.py::test_info_endpoint PASSED                 [ 10%]
+tests/integration/test_api.py::test_chat_valid_question PASSED           [ 15%]
+tests/integration/test_api.py::test_chat_invalid_returns_422_without_calling_provider[body0] PASSED [ 21%]
+tests/integration/test_api.py::test_chat_invalid_returns_422_without_calling_provider[body1] PASSED [ 26%]
+tests/integration/test_api.py::test_chat_invalid_returns_422_without_calling_provider[body2] PASSED [ 31%]
+tests/integration/test_api.py::test_chat_invalid_returns_422_without_calling_provider[body3] PASSED [ 36%]
+tests/integration/test_api.py::test_chat_provider_error_returns_502 PASSED [ 42%]
+tests/integration/test_api.py::test_provider_failures_return_502_without_leaking_secrets[timeout] PASSED [ 47%]
+tests/integration/test_api.py::test_provider_failures_return_502_without_leaking_secrets[http_429] PASSED [ 52%]
+tests/integration/test_api.py::test_provider_failures_return_502_without_leaking_secrets[sin_choices] PASSED [ 57%]
+tests/unit/test_assistant_service.py::test_service_builds_system_and_user_messages PASSED [ 63%]
+tests/unit/test_openrouter_provider.py::test_success_extracts_content_and_sends_payload PASSED [ 68%]
+tests/unit/test_openrouter_provider.py::test_disable_reasoning_adds_reasoning_flag PASSED [ 73%]
+tests/unit/test_openrouter_provider.py::test_timeout_raises_controlled_error PASSED [ 78%]
+tests/unit/test_openrouter_provider.py::test_http_429_raises_controlled_error PASSED [ 84%]
+tests/unit/test_openrouter_provider.py::test_response_without_choices_raises_controlled_error PASSED [ 89%]
+tests/unit/test_openrouter_provider.py::test_empty_content_due_to_token_limit_raises_clear_error PASSED [ 94%]
+tests/unit/test_openrouter_provider.py::test_missing_api_key_raises_without_calling_network PASSED [100%]
+
+============================= 19 passed in 0.98s ==============================

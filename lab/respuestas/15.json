@@ -1,0 +1,21 @@
+{
+  "id": "15",
+  "fecha_hora": "2026-10-21T17:16:31",
+  "experimento": "exploratorio",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de ia para que lo entienda un estudiante de adso ",
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.27,
+  "response": {
+    "answer": "¡Claro que sí! Como estudiante de **ADSO** (Análisis y Desarrollo de Software), ya tienes una base técnica, así que te explicaré la IA de una manera que conecte con lo que probablemente ya conoces de programación y lógica.\n\nImagina que la **Inteligencia Artificial (IA)** no es más que un **programa informático muy avanzado** que en lugar de seguir instrucciones rígidas paso a paso (como \"si el usuario presiona el botón X, hacer Y\"), es capaz de **aprender por sí mismo** a partir de datos.\n\nAquí tienes los puntos clave para entenderlo:\n\n### 1. La diferencia fundamental: Algoritmos vs. Modelos\n*   **Software tradicional (lo que tú haces en ADSO):** Le das una entrada y el código (tú) decides la salida. Es determinista. Si ingreso \"2 + 2\", el programa siempre dirá \"4\".\n*   **IA:** Le das datos al sistema y el sistema \"aprende\" las reglas por sí mismo. No le dijiste cómo sumar, le dejaste ver miles de ejemplos de sumas y él descubrió el patrón.\n\n### 2. El proceso de \"Aprendizaje\" (Machine Learning)\nEn ADSO, conoces los ciclos de vida del software. La IA funciona parecido, pero con un paso extra llamado **Entrenamiento**:\n\n1.  **Datos:** Le",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

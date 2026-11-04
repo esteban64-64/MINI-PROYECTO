@@ -1,0 +1,21 @@
+{
+  "id": "08",
+  "fecha_hora": "2026-10-21T17:13:02",
+  "experimento": "exploratorio",
+  "repeticion": 1,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de la ia usando una analogia comprensible para un estudiante de software ",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 3.77,
+  "response": {
+    "answer": "¡Claro! Imagina que la Inteligencia Artificial (IA) es como un **estudiante de intercambio** muy inteligente, pero con una particularidad: **no nace sabiendo nada, pero puede aprender cualquier cosa si se le enseña bien**.\n\nAquí tienes la analogía desglosada para que le quede clara a un estudiante de software:\n\n### 1. El cerebro (La Arquitectura)\nTodo estudiante necesita una base. En la IA, esta base es el **modelo** (como un cerebro humano).\n*   **Redes Neuronales:** Imagina una red de nodos conectados (como neuronas). Cuando la IA procesa información, los \"señales\" pasan de un nodo a otro.\n*   **Pesos:** Es como la fuerza de las conexiones. Si una conexión es fuerte, la información pasa fácil; si es débil, se bloquea. Al principio, todas las conexiones son aleatorias (el estudiante no sabe nada).\n\n### 2. El \"Estudio\" (Entrenamiento)\nAquí es donde ocurre la magia. Un estudiante no aprende solo leyendo un libro una vez; necesita practicar.\n*   **Datos:** Son los libros, videos y ejemplos con los que se alimenta la IA. Si quieres que reconozca gatos, le das millones de fotos.\n*   **Ajuste de pesos:** Mientras la IA mira las fotos, adivina",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

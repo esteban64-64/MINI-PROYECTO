@@ -1,0 +1,21 @@
+{
+  "id": "40",
+  "fecha_hora": "2026-10-21T19:08:58",
+  "experimento": "3",
+  "repeticion": 3,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "Explica qué es FastAPI, presenta tres ventajas reales y escribe un ejemplo sencillo de endpoint.",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "max_tokens": 400
+  },
+  "status": 200,
+  "segundos": 6.03,
+  "response": {
+    "answer": "### ¿Qué es FastAPI?\n\n**FastAPI** es un framework moderno y de alto rendimiento para construir APIs (Interfaz de Programación de Aplicaciones) con Python.\n\nSe caracteriza por ser **rápido** (es uno de los frameworks más rápidos disponibles, comparable a NodeJS y Go), **fácil de usar** y **automático**. Se basa en las **type hints** (pistas de tipo) de Python 3.6+, lo que permite que el framework sepa exactamente qué datos esperas recibir y qué devolverás.\n\n---\n\n### Tres ventajas reales\n\n1.  **Generación automática de documentación:**\n    FastAPI genera automáticamente una interfaz interactiva (Swagger UI) y otra para probar endpoints (ReDoc). No tienes que escribir manualmente la documentación; el código lo hace por ti. Al correr tu servidor, puedes ver la documentación en `/docs`.\n\n2.  **Validación de datos y serialización automática:**\n    Gracias a las type hints, FastAPI valida los datos que entran y salen de tus endpoints. Si el usuario envía un número donde esperas un texto, el sistema devuelve un error automático. También convierte los datos a JSON automáticamente.\n\n3.  **Integración con estándares (OpenAPI):**\n    Genera archivos OpenAPI y JSON Schema de forma nativa. Esto significa que otras herramientas pueden entender tu API sin configuración extra, facilitando el testing y la integración con otros sistemas.\n\n---\n\n### Ejemplo sencillo de endpoint\n\nA continuación, un ejemplo mínimo que crea un endpoint que devuelve un saludo. Si visitas la URL en tu navegador o en la documentación automática, verás el resultado.\n\n**1. Instalación:**\nPrimero, necesitas instalar la librería:\n```bash\npip install fastapi\n```\n\n**2. El código (main.py):**\n\n```python\nfrom",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

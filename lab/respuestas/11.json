@@ -1,0 +1,21 @@
+{
+  "id": "11",
+  "fecha_hora": "2026-10-21T17:13:10",
+  "experimento": "exploratorio",
+  "repeticion": 4,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": "explica el concepto de la ia usando una analogia comprensible para un estudiante de software ",
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "max_tokens": 300
+  },
+  "status": 200,
+  "segundos": 2.55,
+  "response": {
+    "answer": "¡Claro! Imagina que la Inteligencia Artificial (IA) es como un **estudiante de intercambio** muy inteligente, pero con una particularidad: **no nace sabiendo nada, solo aprende viendo ejemplos.**\n\nAquí tienes la analogía paso a paso:\n\n### 1. El cerebro (La Arquitectura)\nTodo estudiante necesita una estructura para pensar. En la IA, esto serían las **Redes Neuronales**. Imagina una red de nodos conectados (como neuronas) que procesa la información. No es un cerebro biológico, pero tiene \"capas\" que transforman los datos de entrada en salida.\n\n### 2. El aprendizaje (El Entrenamiento)\nAquí es donde está la magia. ¿Cómo pasa de ser un \"estudiante tonto\" a uno \"listo\"?\n*   **El método:** Le das millones de ejemplos.\n*   **El ejemplo:** Si quieres que reconozca gatos en fotos, le muestras 1 millón de fotos: algunas tienen gatos, otras no.\n*   **El proceso:** Al principio, la IA adivina al azar (como un niño pequeño). Si se equivoca, el sistema \"corrige\" sus conexiones internas y vuelve a intentarlo. Después de millones de intentos, sus conexiones se ajustan perfectamente para identificar un gato.\n\n### 3. La salida (La Inferencia)\nUna vez entrenado",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}

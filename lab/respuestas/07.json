@@ -1,0 +1,21 @@
+{
+  "id": "07",
+  "fecha_hora": "2026-10-21T16:44:52",
+  "experimento": "exploratorio",
+  "repeticion": 2,
+  "modelo_configurado": "nvidia/nemotron-3.5-lightning:free",
+  "razonamiento_desactivado": true,
+  "system_prompt": "Eres AI Knowledge Assistant, un asistente\neducativo especializado en tecnología.\n\nResponde en español claro.\nExplica los conceptos con ejemplos sencillos.\nSi no tienes suficiente información, indícalo.\nNo inventes referencias ni datos.",
+  "request": {
+    "question": " explica que es una api rest con un ejemplo educativo.",
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "max_tokens": 600
+  },
+  "status": 200,
+  "segundos": 5.08,
+  "response": {
+    "answer": "¡Claro! Como **AI Knowledge Assistant**, te explico qué es una API REST de forma sencilla.\n\n### ¿Qué es una API REST?\n\nImagina que una **API** es un **mesero** en un restaurante y **REST** son las **reglas** de cómo funciona ese servicio.\n\n1.  **API (Interfaz de Programación de Aplicaciones):** Es un conjunto de reglas que permite que dos programas de computadora se \"hablen\" entre sí.\n2.  **REST (Representational State Transfer):** Es un estilo arquitectónico que define cómo deben estructurarse esas comunicaciones para que sean simples, escalables y sin estado.\n\n### El ejemplo del Restaurante\n\nPara entenderlo sin tecnicismos, imaginemos que quieres pedir comida en un restaurante:\n\n*   **Tú (El Cliente):** Tienes un deseo (quiero una pizza).\n*   **El Mesero (La API):** Es el intermediario. No puedes entrar a la cocina directamente (no tienes acceso al código interno del servidor), así que le entregas tu pedido al mesero.\n*   **La Cocina (El Servidor):** Es donde se prepara la comida. Tiene los ingredientes y los chefs.\n*   **El Menú (Los Endpoints):** Es la lista de opciones disponibles. Te dice qué puedes pedir (GET, POST, PUT, DELETE).\n\n**¿Cómo funciona el flujo REST?**\n\n1.  **Solicitud (Request):** Tú le dices al mesero: *\"Quiero una pizza con pepperoni\"* (Esto es un **endpoint** como `/pedidos` con el método **POST**).\n2.  **Procesamiento:** El mesero lleva tu pedido a la cocina.\n3.  **Respuesta (Response):** La cocina prepara la pizza y el mesero te la trae de vuelta. Te dice: *\"Aquí tienes tu pizza, el precio es $10\"* (Esto es los datos que solicitaste).\n\n### Ejemplo práctico con una \"API de Gatos\"\n\nImagina que existe una API pública para ver fotos de gatos. No necesitas saber cómo funciona el servidor detrás, solo sigues las reglas REST:\n\n**1. Obtener un gato (Método GET)**\nTú haces una petición a la URL:\n`https://api.gatos.io/gato`\n\nLa API responde con un JSON (un formato de datos estructurado) como este:\n```json\n{\n  \"id\": 1,\n  \"nombre\": \"Michi\",\n  \"url_foto\": \"https://imagenes.gatos/michi.jpg\"\n}\n```\n*En este caso, usaste el método **GET** porque solo querías \"obtener\" o ver información.*\n\n**2. Crear un nuevo gato (Método POST)**\nSi quisieras agregar un nuevo gato a la base de datos, usarías el método **",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  }
+}
