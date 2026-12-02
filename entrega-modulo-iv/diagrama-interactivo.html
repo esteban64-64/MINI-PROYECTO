@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo IV: guía interactiva del flujo</title>
+<style>
+:root{
+  --bg:#080D16; --card:#111B2E; --card2:#0C1424; --code:#05080E; --border:#1E293B; --border2:#2A3A55;
+  --text:#F1F5F9; --muted:#A3B1C6; --dim:#64748B;
+  --accent:#54C5F8; --accent2:#02569B; --amber:#FBBF24; --green:#34D399; --violet:#A78BFA; --red:#F87171; --sky:#38BDF8; --rose:#FB7185;
+  --m1:#34D399; --m3:#A78BFA; --m4:#38BDF8;
+  --hdr-h:120px;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.9em}
+code{color:#7DD3FC;background:rgba(84,197,248,.08);padding:1px 5px;border-radius:5px}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+p{margin:.4em 0}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent2)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+
+/* ---------- header + tabs ---------- */
+header.top{position:sticky;top:0;z-index:60;background:rgba(8,13,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 8px}
+.logo{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 18px rgba(2,86,155,.35)}
+.brand h1{font-size:17px;font-weight:700;background:linear-gradient(90deg,#fff,#CBD5E1 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.brand .branch{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:5px 9px;border-radius:9px;white-space:nowrap}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0 9px;border-top:1px solid rgba(30,41,59,.6);scrollbar-width:thin}
+.tab-btn{flex:none;display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 11px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+.tab-btn:hover{color:#fff;background:rgba(255,255,255,.04)}
+.tab-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent)}
+.tab-btn .n{font-family:var(--mono);font-size:11px;opacity:.75}
+main{padding:22px 0 60px}
+.tab{display:none}
+.tab.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- cards ---------- */
+.card{background:linear-gradient(180deg,rgba(17,27,46,.95),rgba(13,21,38,.95));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.card + .card,.stack > * + *{margin-top:16px}
+.hero{border-color:rgba(84,197,248,.3);background:radial-gradient(ellipse at top right,rgba(2,86,155,.35),transparent 60%),linear-gradient(180deg,#111B2E,#0C1424)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--border2);color:var(--muted);background:rgba(255,255,255,.03)}
+.pill.accent{color:var(--accent);border-color:rgba(84,197,248,.35);background:rgba(84,197,248,.08)}
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-title .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(84,197,248,.12);flex:none}
+.sec-title h2{font-size:20px}
+.sec-title h3{font-size:16px}
+.lead{color:#CBD5E1;font-size:15.5px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mini{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.mini h4{font-size:14px;margin-bottom:4px}
+.hover{transition:.2s;cursor:pointer}
+.hover:hover{border-color:rgba(84,197,248,.45);transform:translateY(-2px);box-shadow:0 10px 25px -8px rgba(2,86,155,.35)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border2);background:#15223A;color:#fff;padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover:not(:disabled){background:#1C2E4D;border-color:var(--accent)}
+.btn.primary{background:var(--accent2);border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){background:#0369B5}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tbl-wrap{overflow-x:auto}
+
+/* module badges */
+.mod{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.mod.m1{color:var(--m1);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.mod.m3{color:var(--m3);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
+.mod.m4{color:var(--m4);border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)}
+.code-tag{font-family:var(--mono);font-weight:700;font-size:12px;padding:2px 8px;border-radius:7px}
+.c404{color:#FDBA74;background:rgba(251,146,60,.12);border:1px solid rgba(251,146,60,.35)}
+.c422{color:var(--amber);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35)}
+.c502{color:var(--red);background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35)}
+.c200{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}
+
+/* code blocks */
+pre.code{margin:0;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#E2E8F0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.tk-s{color:#86EFAC}.tk-k{color:#7DD3FC}.tk-n{color:#FDBA74}.tk-b{color:#F0ABFC}.tk-c{color:#64748B;font-style:italic}
+
+/* ---------- sticky tracker ---------- */
+.tracker{position:sticky;top:var(--hdr-h);z-index:50;margin:0 0 16px;background:rgba(10,17,30,.97);backdrop-filter:blur(10px);border:1px solid rgba(84,197,248,.35);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.tk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tk-count{font-family:var(--mono);font-weight:800;font-size:15px;color:#fff;background:var(--accent2);border:1px solid var(--accent);border-radius:9px;padding:3px 10px;white-space:nowrap}
+.tk-title{font-weight:700;font-size:14px;flex:1;min-width:180px}
+.tk-nav{display:flex;gap:6px;margin-left:auto}
+.crumbs{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.crumb{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-family:var(--mono);font-size:12.5px;line-height:1.5}
+.crumb .lbl{font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;width:54px;flex:none;color:var(--dim)}
+.crumb .seg{color:#CBD5E1}
+.crumb .seg.file{color:var(--amber);font-weight:700}
+.crumb .seg.fn{color:var(--green);font-weight:700}
+.crumb .sep{color:var(--dim);margin:0 3px}
+.crumb.to .lbl{color:var(--accent)}
+.crumb.from{opacity:.8}
+.minimap{display:flex;gap:4px;margin-top:9px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.mm{flex:1 0 auto;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px;border-radius:9px;border:1px solid var(--border);background:var(--card2);font-size:10.5px;color:var(--dim);transition:.2s;line-height:1.25;cursor:pointer}
+.mm .e{font-size:15px}
+.mm.from{border-color:var(--amber);color:var(--amber);background:rgba(251,191,36,.08)}
+.mm.to{border-color:var(--accent);color:#fff;background:rgba(84,197,248,.18);box-shadow:0 0 0 2px rgba(84,197,248,.25)}
+.mm.also{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.arrowline{font-size:12.5px;color:var(--muted);margin-top:6px}
+.arrowline b{color:#fff}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dot{flex:1;height:6px;border-radius:3px;background:var(--border2);border:0;padding:0;cursor:pointer;transition:.2s}
+.dot.done{background:var(--accent2)}
+.dot.cur{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+/* ---------- step card ---------- */
+.step-layout{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:1180px){
+  .step-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .seq-sticky{position:sticky;top:calc(var(--hdr-h) + var(--tk-h,170px) + 12px)}
+  .seq-sticky .seq-box{max-height:calc(100vh - var(--hdr-h) - var(--tk-h,170px) - 56px);overflow:auto}
+}
+.step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.step-num{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:18px;background:rgba(84,197,248,.14);color:var(--accent);border:1px solid rgba(84,197,248,.35)}
+.step-head h3{font-size:19px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.blk{margin-top:12px}
+.blk-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.analogy{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);border-left:4px solid var(--amber);border-radius:10px;padding:10px 12px;color:#FDE68A}
+.tech{background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:10px 12px}
+.tech code{color:#86EFAC;background:transparent;padding:0}
+.alt-link{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(248,113,113,.06);border:1px dashed rgba(248,113,113,.4);border-radius:10px;padding:9px 12px;font-size:13.5px}
+
+/* ---------- SVG sequence ---------- */
+.seq-box{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:10px;overflow-x:auto}
+.seq-box svg{display:block;width:100%;min-width:640px;height:auto}
+.seq-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+svg .lane-h rect{fill:#13213A;stroke:#2A3A55;stroke-width:1.2;transition:.2s}
+svg .lane-h text{fill:#A3B1C6;font-size:10.5px;font-family:var(--sans);font-weight:600}
+svg .lane-h .em{font-size:14px}
+svg .lane-h.is-from rect{fill:rgba(251,191,36,.14);stroke:#FBBF24;stroke-width:2}
+svg .lane-h.is-from text{fill:#FBBF24}
+svg .lane-h.is-to rect{fill:rgba(84,197,248,.22);stroke:#54C5F8;stroke-width:2.2}
+svg .lane-h.is-to text{fill:#fff}
+svg .lane-h.is-also rect{stroke:#54C5F8;stroke-dasharray:4 3}
+svg .life{stroke:#25344D;stroke-width:1.2;stroke-dasharray:3 5}
+svg .life.on{stroke:#3B6E99}
+svg .arr{cursor:pointer}
+svg .arr line{stroke:#4B5E7D;stroke-width:1.6;transition:.2s}
+svg .arr polygon{fill:#4B5E7D;transition:.2s}
+svg .arr text{fill:#8796AD;font-size:10.5px;font-family:var(--mono);paint-order:stroke;stroke:#0C1424;stroke-width:4px;stroke-linejoin:round}
+svg .arr .hit{stroke:transparent;stroke-width:16}
+svg .arr.dashed line.vis{stroke-dasharray:5 4}
+svg .arr.is-past line.vis{stroke:#2F6E9E}
+svg .arr.is-past polygon{fill:#2F6E9E}
+svg .arr.is-past text{fill:#7DA8CC}
+svg .arr.is-future{opacity:.38}
+svg .arr.is-active line.vis{stroke:#54C5F8;stroke-width:3.2;filter:drop-shadow(0 0 4px rgba(84,197,248,.8))}
+svg .arr.is-active polygon{fill:#54C5F8}
+svg .arr.is-active text{fill:#fff;font-weight:700}
+svg .arr.is-active .rowbg{fill:rgba(84,197,248,.07)}
+svg .rowbg{fill:transparent}
+svg .arr:hover text{fill:#fff}
+svg .loopbox{fill:rgba(167,139,250,.05);stroke:#A78BFA;stroke-width:1.2;stroke-dasharray:6 4}
+svg .looplbl{fill:#C4B5FD;font-size:10.5px;font-family:var(--sans);font-weight:700}
+svg .badge rect{fill:rgba(248,113,113,.12);stroke:#F87171}
+svg .badge text{fill:#FCA5A5;font-size:9.5px;font-family:var(--mono);font-weight:700;stroke:none}
+svg .badge{cursor:pointer}
+svg .badge:hover rect{fill:rgba(248,113,113,.3)}
+
+/* ---------- map ---------- */
+.map-layout{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.map-layout{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.map-detail{position:sticky;top:calc(var(--hdr-h) + 14px);align-self:start}}
+.tree{font-family:var(--mono);font-size:13px;list-style:none;margin:0;padding:0}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed var(--border2);margin-left:8px}
+.tree li{margin:2px 0}
+.tree .dir{color:var(--accent);font-weight:700;padding:3px 6px;display:inline-block}
+.tree button.file{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:3px 8px;border-radius:7px;color:#E2E8F0;border:1px solid transparent}
+.tree button.file:hover{background:rgba(255,255,255,.05)}
+.tree button.file.sel{background:rgba(84,197,248,.14);border-color:rgba(84,197,248,.45);color:#fff}
+.tree button.file:focus-visible{outline:2px solid var(--accent)}
+.tree .flow{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.tree .noflow{width:7px;height:7px;border-radius:50%;background:var(--border2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border2);background:#15223A;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-family:var(--mono);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+
+/* ---------- alt ---------- */
+.scen-btns{display:flex;gap:8px;flex-wrap:wrap}
+.scen-btn{border:1px solid var(--border2);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:170px;flex:1;transition:.15s}
+.scen-btn:hover{border-color:var(--accent)}
+.scen-btn.active{border-color:var(--accent);background:rgba(84,197,248,.1);box-shadow:0 0 0 2px rgba(84,197,248,.2)}
+.scen-btn small{color:var(--muted);font-size:12px}
+
+/* ---------- tools ---------- */
+.round-flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.round{flex:1;min-width:160px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px}
+.round .t{font-weight:700;font-size:13.5px}
+.round.r-tool{border-color:rgba(167,139,250,.45)}
+.round.r-end{border-color:rgba(52,211,153,.45)}
+.round.r-err{border-color:rgba(248,113,113,.45)}
+.round-arrow{align-self:center;color:var(--dim);font-size:18px}
+.sim{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){.sim{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+select,textarea,input[type=text]{width:100%;background:var(--code);color:var(--text);border:1px solid var(--border2);border-radius:9px;padding:8px 10px;font-family:var(--mono);font-size:13px}
+textarea{min-height:86px;resize:vertical}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.switch{display:flex;align-items:center;gap:9px;margin-top:12px;cursor:pointer;font-size:14px}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--card2);font-size:13.5px}
+.checks li .st{width:22px;flex:none;text-align:center}
+.checks li.ok{border-color:rgba(52,211,153,.4)}
+.checks li.fail{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.06)}
+.checks li.skip{opacity:.45}
+
+/* ---------- glossary / faq ---------- */
+.gl-item{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.gl-item h4{font-size:15px;color:#fff;display:flex;gap:8px;align-items:center}
+.gl-item .ex{font-size:13px;color:var(--muted);margin-top:4px}
+details.faq{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:0;overflow:hidden}
+details.faq + details.faq{margin-top:10px}
+details.faq summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .q{font-family:var(--mono);color:var(--accent);flex:none}
+details.faq summary::after{content:"＋";margin-left:auto;color:var(--dim)}
+details.faq[open] summary::after{content:"－"}
+details.faq[open]{border-color:rgba(84,197,248,.4)}
+details.faq .ans{padding:0 16px 14px 16px;color:#CBD5E1;font-size:14px}
+details.faq .where{margin-top:8px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- mermaid ---------- */
+.mm-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.mm-view{height:72vh;min-height:380px;overflow:auto;background:#0B1220;border:1px solid var(--border);border-radius:12px;cursor:grab;position:relative}
+.mm-view.drag{cursor:grabbing;user-select:none}
+.mm-view svg{display:block;margin:0 auto}
+.mm-msg{padding:30px;color:var(--muted);text-align:center}
+.zoom-val{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:46px;text-align:center}
+
+.legend-svg text{font-family:var(--sans)}
+footer{border-top:1px solid var(--border);color:var(--dim);font-size:12px;padding:16px 0 30px;text-align:center}
+
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .wrap{padding:0 12px}
+  .brand .branch{display:none}
+  .brand h1{font-size:15px}
+  .card{padding:15px;border-radius:14px}
+  .tk-title{min-width:100%;order:3;font-size:13px}
+  .crumb{font-size:11.5px}
+  .crumb .lbl{width:44px}
+  .mm{min-width:56px;font-size:9.5px}
+  .step-head h3{font-size:17px}
+  .tracker{padding:8px 9px}
+  .tracker .minimap .t{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">🧠</div>
+      <div>
+        <h1>AI Knowledge Assistant: así viaja una pregunta</h1>
+        <p>Módulo IV · memoria persistente, guardrails y herramientas, explicado paso a paso</p>
+      </div>
+      <span class="branch">feature/module-4-memory-guardrails</span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Secciones">
+      <button class="tab-btn" data-tab="intro"><span class="n">1</span>🏠 Introducción</button>
+      <button class="tab-btn" data-tab="mapa"><span class="n">2</span>🗂️ Mapa de carpetas</button>
+      <button class="tab-btn" data-tab="recorrido"><span class="n">3</span>🚶 Recorrido paso a paso</button>
+      <button class="tab-btn" data-tab="alternos"><span class="n">4</span>🚧 Caminos alternativos</button>
+      <button class="tab-btn" data-tab="tools"><span class="n">5</span>🧰 Herramientas</button>
+      <button class="tab-btn" data-tab="glosario"><span class="n">6</span>📖 Glosario</button>
+      <button class="tab-btn" data-tab="diagrama"><span class="n">7</span>🧩 Diagrama completo</button>
+      <button class="tab-btn" data-tab="sustentacion"><span class="n">8</span>🎤 Sustentación</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================================================================== -->
+<!-- 1. INTRODUCCIÓN                                                     -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-intro">
+  <div class="card hero">
+    <span class="pill accent">Para personas que no programan</span>
+    <h2 style="font-size:26px;margin:10px 0 6px">¿Qué hace este proyecto?</h2>
+    <p class="lead">Es un <b>asistente de estudio</b>. Le haces una pregunta (por ejemplo, <i>"¿cuántas horas puedo estudiar en 5 días?"</i>) y te responde usando una inteligencia artificial (un <b>LLM</b>) a la que se conecta por Internet a través de un servicio llamado <b>OpenRouter</b>.</p>
+    <p class="lead">No tiene pantalla propia: es una <b>API</b>, una "ventanilla" a la que otros programas le hacen pedidos. Para probarla se usa <b>Swagger</b>, una página web (<code>/docs</code>) con botones para enviar esos pedidos.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="mini"><h4><span class="mod m1">Módulo I</span></h4><p class="small muted">Chat simple: pregunta → LLM → respuesta. Nace la conexión con OpenRouter.</p></div>
+      <div class="mini"><h4><span class="mod m3">Módulo III</span></h4><p class="small muted">Agente con <b>herramientas</b>: el LLM puede pedir que se calcule algo, buscar un concepto o crear una tarea.</p></div>
+      <div class="mini"><h4><span class="mod m4">Módulo IV</span></h4><p class="small muted"><b>Memoria</b> (guarda la conversación en una base de datos SQLite), <b>guardrails</b> (filtros de seguridad) y ventana de 8 mensajes.</p></div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" data-goto="recorrido">🚶 Empezar el recorrido paso a paso</button>
+      <button class="btn" data-goto="mapa">🗂️ Ver dónde está cada archivo</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">🍽️</div><h2>La analogía: un restaurante</h2></div>
+    <p class="muted">Cada pieza del programa es un trabajador del restaurante. Toca una tarjeta para ver su archivo en el <b>Mapa de carpetas</b>.</p>
+    <div class="grid g3" id="analogy-grid" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">👀</div><h2>Cómo leer un diagrama de secuencia</h2></div>
+    <div class="grid g2">
+      <div>
+        <p>Un diagrama de secuencia es como una <b>tira cómica que se lee de arriba hacia abajo</b>:</p>
+        <ul class="small" style="padding-left:18px;color:#CBD5E1">
+          <li><b>Columnas (participantes):</b> cada caja de arriba es un trabajador; la línea punteada que baja es "su tiempo".</li>
+          <li><b>Flecha continua →</b> alguien le pide algo a otro (llama a una función o envía una petición).</li>
+          <li><b>Flecha punteada ⇢</b> la respuesta que regresa.</li>
+          <li><b>Caja <code>alt</code>:</b> "si pasa esto… / si no…": caminos alternativos (los errores 404, 422, 502).</li>
+          <li><b>Caja <code>loop</code>:</b> algo que se repite (las rondas del agente con el LLM).</li>
+          <li><b>Número de cada flecha:</b> el orden en que ocurre.</li>
+        </ul>
+      </div>
+      <div class="seq-box" style="overflow:hidden">
+        <svg class="legend-svg" viewBox="0 0 360 200" role="img" aria-label="Ejemplo de diagrama de secuencia">
+          <rect x="20" y="8" width="90" height="30" rx="7" fill="#13213A" stroke="#2A3A55"/><text x="65" y="28" fill="#CBD5E1" font-size="12" text-anchor="middle">🧑 Cliente</text>
+          <rect x="250" y="8" width="90" height="30" rx="7" fill="#13213A" stroke="#2A3A55"/><text x="295" y="28" fill="#CBD5E1" font-size="12" text-anchor="middle">🚪 Mesero</text>
+          <line x1="65" y1="38" x2="65" y2="195" stroke="#2A3A55" stroke-dasharray="3 5"/><line x1="295" y1="38" x2="295" y2="195" stroke="#2A3A55" stroke-dasharray="3 5"/>
+          <line x1="65" y1="70" x2="287" y2="70" stroke="#54C5F8" stroke-width="2"/><polygon points="295,70 285,65 285,75" fill="#54C5F8"/>
+          <text x="180" y="62" fill="#fff" font-size="11.5" text-anchor="middle">1. "Quiero un menú" (petición)</text>
+          <line x1="295" y1="110" x2="73" y2="110" stroke="#34D399" stroke-width="2" stroke-dasharray="5 4"/><polygon points="65,110 75,105 75,115" fill="#34D399"/>
+          <text x="180" y="102" fill="#86EFAC" font-size="11.5" text-anchor="middle">2. "Aquí tiene" (respuesta)</text>
+          <rect x="40" y="128" width="300" height="58" rx="6" fill="rgba(248,113,113,.06)" stroke="#F87171" stroke-dasharray="5 4"/>
+          <text x="48" y="143" fill="#FCA5A5" font-size="11" font-weight="700">alt  si no hay mesa</text>
+          <line x1="295" y1="168" x2="73" y2="168" stroke="#F87171" stroke-width="2" stroke-dasharray="5 4"/><polygon points="65,168 75,163 75,173" fill="#F87171"/>
+          <text x="180" y="161" fill="#FCA5A5" font-size="11.5" text-anchor="middle">"Lo siento, no se puede" (error)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">✅</div><h2>Lo que se comprobó en las pruebas reales</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Bloque</th><th>Casos</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>API e historial</td><td class="mono">P01–P04</td><td>4/4 aprobados</td></tr>
+        <tr><td>Continuidad y persistencia</td><td class="mono">P05–P08</td><td>3 aprobados + P05 parcial (el contexto llegó al modelo, pero el modelo no lo aprovechó)</td></tr>
+        <tr><td>Memoria explícita</td><td class="mono">P09–P11</td><td>3/3 aprobados</td></tr>
+        <tr><td>Validación y guardrails</td><td class="mono">P12–P15</td><td>4/4 aprobados (P15 con un proveedor falso en pytest)</td></tr>
+        <tr><td>Herramientas del Módulo III</td><td class="mono">P16–P18</td><td>3/3 aprobados, verificando el efecto real con <code>GET /api/v1/tasks</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:10px">Además pasan 68 pruebas automáticas <i>offline</i> (sin gastar tokens). Modelo usado en Swagger: <code>nvidia/nemotron-3.5-lightning:free</code>.</p>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 2. MAPA DE CARPETAS                                                 -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-mapa">
+  <div class="card" style="margin-bottom:16px">
+    <div class="sec-title"><div class="ico">🗂️</div><div><h2>Mapa de carpetas del proyecto <code>MINI-PROYECTO/</code></h2><p class="small muted" style="margin:2px 0 0">Toca un archivo. Los que tienen <span style="color:var(--accent)">●</span> participan en el diagrama de secuencia.</p></div></div>
+  </div>
+  <div class="map-layout">
+    <div class="card"><ul class="tree" id="tree"></ul></div>
+    <div class="card map-detail" id="map-detail"></div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 3. RECORRIDO PASO A PASO                                            -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-recorrido">
+  <div class="card" style="margin-bottom:14px">
+    <span class="pill accent">La situación de la guía</span>
+    <p class="lead" style="margin-top:8px">Un usuario retoma su conversación (CONV_A, donde antes dijo que estudia 2 horas al día) y pregunta:<br>
+    <b style="color:#fff">"Según mi disponibilidad, ¿cuántas horas puedo estudiar durante 5 días y qué tema me recomiendas?"</b></p>
+    <p class="small muted">Sigue los 13 pasos con <b>Siguiente</b> / <b>Anterior</b>, con las flechas del teclado <span class="kbd">←</span> <span class="kbd">→</span> o tocando una flecha del diagrama. La barra de arriba (siempre visible) te dice <b>en qué archivo y función estás</b>.</p>
+  </div>
+
+  <div class="tracker" id="main-tracker">
+    <div class="tk-row">
+      <span class="tk-count">Paso 1/13</span>
+      <span class="tk-title"></span>
+      <div class="tk-nav">
+        <button class="btn sm tk-prev" title="Anterior (←)">◀ Anterior</button>
+        <button class="btn sm primary tk-next" title="Siguiente (→)">Siguiente ▶</button>
+        <button class="btn sm tk-play" title="Reproducir automáticamente">▶︎ Auto</button>
+      </div>
+    </div>
+    <div class="crumbs"><div class="crumb to"></div><div class="crumb from"></div></div>
+    <div class="minimap"></div>
+    <div class="dots"></div>
+  </div>
+
+  <div class="step-layout">
+    <div class="card" id="step-card"></div>
+    <div class="seq-sticky">
+      <div class="seq-box" id="main-seq"></div>
+      <div class="seq-legend">
+        <span>━ petición</span><span>╍ respuesta</span><span style="color:#C4B5FD">▭ loop de rondas</span><span style="color:#FCA5A5">[404] [422] [502] toca para ver el error</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 4. CAMINOS ALTERNATIVOS                                             -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-alternos">
+  <div class="card" style="margin-bottom:14px">
+    <div class="sec-title"><div class="ico">🚧</div><div><h2>Caminos alternativos: cuando algo sale mal</h2><p class="small muted" style="margin:2px 0 0">Son las cajas <code>alt</code> del diagrama. Elige un caso y recórrelo igual que el camino normal.</p></div></div>
+    <div class="scen-btns" id="scen-btns"></div>
+    <div id="scen-summary" style="margin-top:14px"></div>
+  </div>
+
+  <div class="tracker" id="alt-tracker">
+    <div class="tk-row">
+      <span class="tk-count">Paso 1/7</span>
+      <span class="tk-title"></span>
+      <div class="tk-nav">
+        <button class="btn sm tk-prev">◀ Anterior</button>
+        <button class="btn sm primary tk-next">Siguiente ▶</button>
+      </div>
+    </div>
+    <div class="crumbs"><div class="crumb to"></div><div class="crumb from"></div></div>
+    <div class="minimap"></div>
+    <div class="dots"></div>
+  </div>
+
+  <div class="step-layout">
+    <div class="card" id="alt-card"></div>
+    <div class="seq-sticky"><div class="seq-box" id="alt-seq"></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="sec-title"><div class="ico">🧭</div><h3>Resumen: ¿quién convierte cada error en un código HTTP?</h3></div>
+    <p class="small muted">Todo ocurre en <code>app/api/conversations.py › send_message()</code>, en los bloques <code>except</code>. El orden importa: <code>OutputGuardrailViolation</code> es "hija" de <code>GuardrailViolation</code>, por eso se captura primero (si no, una salida bloqueada daría 422 en vez de 502).</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Excepción (error del dominio)</th><th>Dónde nace</th><th>HTTP</th><th>¿Gasta tokens?</th><th>¿Se guarda el turno?</th></tr></thead>
+      <tbody>
+        <tr><td>Validación de Pydantic (formato)</td><td>FastAPI, antes de <code>send_message</code></td><td><span class="code-tag c422">422</span></td><td>No</td><td>No</td></tr>
+        <tr><td><code>ConversationNotFound</code></td><td><code>conversation_service.py › ensure_exists()</code></td><td><span class="code-tag c404">404</span></td><td>No</td><td>No</td></tr>
+        <tr><td><code>GuardrailViolation</code></td><td><code>guardrails/service.py › check_input()</code></td><td><span class="code-tag c422">422</span></td><td>No</td><td>No</td></tr>
+        <tr><td><code>LLMProviderError</code></td><td><code>providers/openrouter.py › _request()</code></td><td><span class="code-tag c502">502</span></td><td>Puede</td><td>No</td></tr>
+        <tr><td><code>AgentExecutionError</code></td><td><code>services/agent_service.py › ask()</code></td><td><span class="code-tag c502">502</span></td><td>Sí</td><td>No</td></tr>
+        <tr><td><code>OutputGuardrailViolation</code></td><td><code>guardrails/service.py › check_output()</code></td><td><span class="code-tag c502">502</span></td><td>Sí</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 5. HERRAMIENTAS                                                     -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-tools">
+  <div class="card">
+    <div class="sec-title"><div class="ico">🔁</div><div><h2>El loop del agente</h2><p class="small muted" style="margin:2px 0 0"><code>app/services/agent_service.py › AgentService.ask()</code> · <span class="mod m3">Módulo III</span></p></div></div>
+    <p>El agente no habla con el LLM una sola vez: hace <b>rondas</b>. En cada ronda el modelo puede <b>pedir una herramienta</b> (en lugar de responder) o <b>responder con texto</b>. El número máximo de rondas es <code>max_steps</code> (por defecto 3; Pydantic solo acepta de 1 a 5).</p>
+    <p class="analogy small">🍽️ El chef llama al asesor. El asesor dice "necesito que midas cuánto hay" (pide herramienta). El chef mide y vuelve a llamar con el dato. Ahora el asesor sí da la receta final (texto). Si después de 3 llamadas el asesor sigue pidiendo cosas, el chef se rinde: "Límite de rondas alcanzado".</p>
+    <div class="round-flow" style="margin-top:14px">
+      <div class="round r-tool"><div class="t">Ronda 1</div><div class="small muted">El LLM devuelve <code>tool_calls</code>: quiere <code>calculate_study_hours(2, 5)</code></div></div>
+      <div class="round-arrow">➜</div>
+      <div class="round"><div class="t">execute_tool()</div><div class="small muted">El código (no el LLM) valida y ejecuta: <code>{"ok": true, "data": {"total_hours": 10.0}}</code></div></div>
+      <div class="round-arrow">➜</div>
+      <div class="round r-end"><div class="t">Ronda 2</div><div class="small muted">El LLM ya tiene el dato y responde con <b>texto</b> → fin del loop → <code>AgentResult</code></div></div>
+    </div>
+    <div class="round-flow" style="margin-top:8px">
+      <div class="round r-err"><div class="t">¿Y si nunca responde con texto?</div><div class="small muted">Al pasar <code>max_steps</code> rondas: <code>AgentExecutionError("Límite de rondas alcanzado")</code> → <span class="code-tag c502">502</span>. Si responde vacío por agotar <code>max_tokens</code>: "El modelo agotó max_tokens sin generar respuesta; aumenta max_tokens".</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">🧰</div><div><h2>Las 3 herramientas del <code>REGISTRY</code></h2><p class="small muted" style="margin:2px 0 0"><code>app/tools/registry.py</code> (reglas) · <code>app/tools/functions.py</code> (lo que hacen) · <code>app/tools/schemas.py</code> (argumentos permitidos)</p></div></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Herramienta</th><th>Qué hace</th><th>Argumentos válidos</th><th>¿Escribe?</th></tr></thead>
+      <tbody>
+        <tr><td><code>lookup_ai_concept</code></td><td>Busca la definición de un concepto (rag, embedding, function calling, fastapi)</td><td><code>concept</code>: texto de 2 a 80 caracteres</td><td>No</td></tr>
+        <tr><td><code>calculate_study_hours</code></td><td>Multiplica horas por día × días</td><td><code>hours_per_day</code>: mayor que 0 y hasta 12 · <code>days</code>: entero de 1 a 31</td><td>No</td></tr>
+        <tr><td><code>create_study_task</code></td><td>Crea una tarea y la guarda en la lista <code>TASKS</code> (en memoria RAM)</td><td><code>title</code>: 3 a 120 caracteres · <code>estimated_hours</code>: mayor que 0 y hasta 40</td><td><b style="color:var(--amber)">Sí: requiere <code>confirm_actions=true</code></b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">En los tres casos se rechazan argumentos extra (<code>extra="forbid"</code>).</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">🧪</div><div><h2>Simulador de <code>execute_tool()</code></h2><p class="small muted" style="margin:2px 0 0">Reproduce en tu navegador las mismas reglas del código. No llama a la API ni a OpenRouter: 0 tokens.</p></div></div>
+    <div class="sim">
+      <div>
+        <label class="f" for="sim-tool">1. Herramienta que "pide" el LLM</label>
+        <select id="sim-tool">
+          <option value="calculate_study_hours">calculate_study_hours</option>
+          <option value="lookup_ai_concept">lookup_ai_concept</option>
+          <option value="create_study_task">create_study_task (escritura)</option>
+          <option value="delete_all_tasks">delete_all_tasks (inventada, no existe)</option>
+        </select>
+        <label class="f" for="sim-args">2. Argumentos (texto JSON que envía el LLM)</label>
+        <textarea id="sim-args" spellcheck="false"></textarea>
+        <label class="switch"><input type="checkbox" id="sim-confirm"> <span><code>confirm_actions</code> = <b id="sim-confirm-v">false</b> <span class="small muted">(lo pone el usuario en el body, no el LLM)</span></span></label>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="sim-run">▶ Ejecutar execute_tool()</button>
+          <button class="btn sm" data-preset="bad">Probar argumentos inválidos</button>
+          <button class="btn sm" data-preset="good">Restaurar ejemplo</button>
+        </div>
+      </div>
+      <div>
+        <div class="blk-t">Revisiones en orden (como en <code>registry.py</code>)</div>
+        <ul class="checks" id="sim-checks"></ul>
+        <div class="blk-t" style="margin-top:12px">Resultado que vuelve al agente</div>
+        <pre class="code" id="sim-out"></pre>
+        <p class="small" id="sim-explain" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><div class="ico">🔐</div><h2><code>confirm_actions</code> en las pruebas reales</h2></div>
+    <div class="grid g2">
+      <div class="mini"><h4>P17 · sin permiso <span class="code-tag c200">200</span></h4>
+        <p class="small"><code>tools_used: ["create_study_task"]</code>, pero <code>GET /api/v1/tasks</code> siguió en <code>[]</code>: el modelo <b>pidió</b> la herramienta y <code>execute_tool</code> la <b>negó</b> (<code>confirmation_required</code>).</p>
+        <p class="small" style="color:#FCA5A5">Hallazgo: el asistente dijo "responde 'Sí' y la creo". Es falso: escribir "sí" en el chat no cambia <code>confirm_actions</code>; solo se activa en el body de la petición.</p></div>
+      <div class="mini"><h4>P18 · con <code>confirm_actions=true</code> <span class="code-tag c200">200</span></h4>
+        <p class="small"><code>GET /api/v1/tasks</code> mostró 1 tarea con el mismo id que citó la respuesta: <b>efecto real</b>.</p>
+        <p class="small" style="color:#FDE68A">Limitación: <code>TASKS</code> vive en la RAM: se pierde al reiniciar y se duplica si se repite la petición. Mejora: tabla <code>tasks</code> en SQLite + clave de idempotencia.</p></div>
+    </div>
+    <p class="analogy small" style="margin-top:12px">💡 <b>Idea clave:</b> el LLM solo <i>propone</i>; el código <i>decide</i>. Por eso <code>tools_used</code> no prueba que algo se escribió: hay que mirar el <code>ok</code> y el estado real (<code>GET /api/v1/tasks</code>).</p>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 6. GLOSARIO                                                         -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-glosario">
+  <div class="card" style="margin-bottom:14px">
+    <div class="sec-title"><div class="ico">📖</div><h2>Glosario</h2></div>
+    <input type="text" id="gl-filter" placeholder="Busca una palabra… (ej. token, UUID, guardrail)" aria-label="Buscar en el glosario">
+  </div>
+  <div class="grid g2" id="gl-list"></div>
+  <p class="muted small" id="gl-empty" style="display:none">No hay términos con esa palabra.</p>
+</section>
+
+<!-- ================================================================== -->
+<!-- 7. DIAGRAMA COMPLETO                                                -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-diagrama">
+  <div class="card">
+    <div class="sec-title"><div class="ico">🧩</div><div><h2>Diagrama completo (Mermaid)</h2><p class="small muted" style="margin:2px 0 0">Es el mismo contenido de <code>entrega-modulo-iv/diagrama-secuencia.mmd</code>. Arrastra con el mouse para moverte; usa los botones para acercar.</p></div></div>
+    <div class="mm-toolbar">
+      <button class="btn sm" id="mm-out">－</button>
+      <span class="zoom-val" id="mm-zoom">100%</span>
+      <button class="btn sm" id="mm-in">＋</button>
+      <button class="btn sm" id="mm-fit">Ajustar al ancho</button>
+      <button class="btn sm" id="mm-100">Tamaño real</button>
+      <a class="btn sm" href="diagrama-secuencia.png" target="_blank" rel="noopener">Abrir PNG</a>
+    </div>
+    <div class="mm-view" id="mm-view"><div class="mm-msg">Cargando diagrama…</div></div>
+    <details class="faq" style="margin-top:12px"><summary><span class="q">&lt;/&gt;</span> Ver el código Mermaid</summary><div class="ans"><pre class="code" id="mm-code"></pre></div></details>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- 8. SUSTENTACIÓN                                                     -->
+<!-- ================================================================== -->
+<section class="tab" id="tab-sustentacion">
+  <div class="card" style="margin-bottom:14px">
+    <div class="sec-title"><div class="ico">🎤</div><div><h2>Preguntas de sustentación</h2><p class="small muted" style="margin:2px 0 0">Intenta responder en voz alta antes de abrir. Basadas en <code>conclusiones.md</code>.</p></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" id="faq-random">🎲 Pregunta al azar</button>
+      <button class="btn sm" id="faq-open">Abrir todas</button>
+      <button class="btn sm" id="faq-close">Cerrar todas</button>
+    </div>
+  </div>
+  <div id="faq-list"></div>
+</section>
+
+</main>
+
+<footer>MINI-PROYECTO · entrega-modulo-iv/diagrama-interactivo.html · guía de estudio autocontenida (no se conecta a la API ni a OpenRouter)</footer>
+
+<script type="text/plain" id="mmd-src">sequenceDiagram
+    autonumber
+    actor U as Usuario / Swagger
+    participant API as api/conversations.py<br/>send_message()
+    participant CS as services/conversation_service.py<br/>ConversationService
+    participant G as guardrails/service.py<br/>GuardrailService
+    participant R as memory/repository.py<br/>MemoryRepository
+    participant DB as SQLite<br/>data/conversations.db
+    participant AG as services/agent_service.py<br/>AgentService
+    participant P as providers/openrouter.py<br/>OpenRouterProvider
+    participant OR as OpenRouter (externo)
+    participant T as tools/registry.py<br/>execute_tool()
+
+    U->>API: POST /api/v1/conversations/{id}/messages<br/>{question: "Según mi disponibilidad, ¿cuántas horas<br/>puedo estudiar durante 5 días...?", confirm_actions, max_steps}
+    Note over API: FastAPI valida UUID y ConversationReplyRequest (Pydantic).<br/>Si falla → 422 sin llamar al servicio
+    API->>CS: await reply(id, question, temperature, top_p,<br/>max_tokens, confirm_actions, max_steps)
+    CS->>R: conversation_exists(id)
+    R->>DB: SELECT 1 FROM conversations WHERE id = ?
+    DB-->>R: fila / nada
+
+    alt La conversación no existe
+        R-->>CS: False
+        CS-->>API: raise ConversationNotFound
+        API-->>U: 404 {"detail": "Conversación no encontrada"}
+    else La conversación existe
+        R-->>CS: True
+        CS->>G: check_input(question)
+        alt Guardrail bloquea la entrada
+            G-->>CS: raise GuardrailViolation
+            CS-->>API: propaga la excepción (no se guarda nada, no se llama al LLM)
+            API-->>U: 422 {"detail": "Solicitud bloqueada por la política del laboratorio"}
+        else Entrada permitida
+            G-->>CS: safe_question
+            CS->>R: list_messages(id, limit=8)
+            R->>DB: SELECT role, content FROM messages ... ORDER BY id DESC LIMIT 8
+            DB-->>R: últimos mensajes
+            R-->>CS: history (orden cronológico)
+            CS->>R: list_memories(id)
+            R->>DB: SELECT id, fact FROM memories WHERE conversation_id = ?
+            R-->>CS: facts
+            CS->>AG: await ask(safe_question, history, memory_facts, confirm_actions, max_steps)
+            Note over AG: messages = [system, memorias, historial..., user]
+
+            loop Ronda 1..max_steps (termina cuando el LLM responde sin tool_calls)
+                AG->>P: await complete_with_tools(messages, tool_definitions())
+                P->>OR: POST /chat/completions (httpx, Bearer API key)
+                OR-->>P: choices[0].message
+                P-->>AG: ToolCompletion(message, model, finish_reason)
+                alt El LLM solicita una herramienta
+                    AG->>T: execute_tool("calculate_study_hours",<br/>'{"hours_per_day": 2, "days": 5}', confirm_actions)
+                    Note over T: valida nombre en REGISTRY, permiso de escritura<br/>y argumentos con HoursArgs (Pydantic)
+                    T-->>AG: {"ok": true, "data": {"total_hours": 10}}
+                    Note over AG: agrega assistant(tool_calls) + tool(resultado)<br/>a messages y continúa a la siguiente ronda
+                else El LLM responde directamente
+                    AG-->>CS: AgentResult(answer, model, tools_used)
+                end
+            end
+            Note over AG,API: Si se agota max_steps (AgentExecutionError) o falla OpenRouter<br/>(LLMProviderError) → 502 y no se guarda nada
+
+            CS->>G: check_output(answer)
+            alt Guardrail bloquea la salida (posible secreto)
+                G-->>CS: raise OutputGuardrailViolation
+                CS-->>API: propaga la excepción (no se guarda nada)
+                API-->>U: 502 {"detail": "Respuesta bloqueada por guardrails"}
+            else Salida permitida
+                G-->>CS: safe_answer
+                CS->>R: save_turn(id, safe_question, safe_answer)
+                R->>DB: INSERT messages (user) + INSERT messages (assistant)<br/>en UNA transacción
+                CS-->>API: (AgentResult, len(history))
+                API-->>U: 200 {conversation_id, answer, model,<br/>tools_used, context_messages}
+            end
+        end
+    end
+</script>
+
+<script>
+"use strict";
+/* ====================================================================
+   DATOS: participantes (columnas del diagrama)
+   ==================================================================== */
+const LANES = ["U","API","CS","G","R","DB","AG","P","OR","T"];
+const PART = {
+  U:  {icon:"🧑", short:"Usuario",     role:"Cliente",               path:["Navegador","Swagger UI","/docs"],                         dirs:0, file:"Swagger UI (/docs)",
+       desc:"La persona que usa Swagger para enviar la pregunta.", analogy:"El cliente que hace el pedido.", fileKey:null},
+  API:{icon:"🚪", short:"Router",      role:"Mesero",                path:["app","api","conversations.py"],                          dirs:2, file:"app/api/conversations.py",
+       desc:"Recibe la petición HTTP, la valida y convierte los errores en códigos 404 / 422 / 502.", analogy:"Toma el pedido, revisa que el formulario esté completo y trae el plato.", fileKey:"app/api/conversations.py"},
+  CS: {icon:"🧭", short:"Coordinador", role:"Jefe de sala",          path:["app","services","conversation_service.py"],              dirs:2, file:"app/services/conversation_service.py",
+       desc:"Coordina todo el turno: verifica, filtra, busca historial, llama al agente y guarda.", analogy:"Organiza a todos los demás trabajadores en el orden correcto.", fileKey:"app/services/conversation_service.py"},
+  G:  {icon:"🛡️", short:"Guardrails",  role:"Inspector de calidad",  path:["app","guardrails","service.py"],                          dirs:2, file:"app/guardrails/service.py",
+       desc:"Filtros de seguridad: revisa la pregunta al entrar y la respuesta al salir.", analogy:"Revisa los ingredientes al entrar y el plato antes de servirlo.", fileKey:"app/guardrails/service.py"},
+  R:  {icon:"🗂️", short:"Repositorio", role:"Archivista",            path:["app","memory","repository.py"],                          dirs:2, file:"app/memory/repository.py",
+       desc:"La única pieza que escribe SQL: lee y guarda conversaciones, mensajes y memorias.", analogy:"Busca y guarda las notas en el archivador.", fileKey:"app/memory/repository.py"},
+  DB: {icon:"🗄️", short:"SQLite",      role:"Archivador",            path:["data","conversations.db"],                               dirs:1, file:"data/conversations.db",
+       desc:"El archivo de base de datos. Sobrevive a reiniciar el servidor.", analogy:"El mueble con las carpetas de cada cliente.", fileKey:"data/conversations.db"},
+  AG: {icon:"👩‍🍳", short:"Agente",      role:"Chef",                  path:["app","services","agent_service.py"],                     dirs:2, file:"app/services/agent_service.py",
+       desc:"Arma los mensajes para el LLM y controla las rondas con herramientas.", analogy:"Prepara el plato y decide cuándo usar utensilios.", fileKey:"app/services/agent_service.py"},
+  P:  {icon:"📞", short:"Proveedor",   role:"Teléfono",              path:["app","providers","openrouter.py"],                       dirs:2, file:"app/providers/openrouter.py",
+       desc:"Envía los mensajes por Internet a OpenRouter. Es el único que conoce la API key.", analogy:"El teléfono con el que el chef llama al asesor.", fileKey:"app/providers/openrouter.py"},
+  OR: {icon:"🌐", short:"OpenRouter",  role:"Asesor externo (LLM)",  path:["Internet","openrouter.ai","/api/v1/chat/completions"],    dirs:0, file:"openrouter.ai (externo)",
+       desc:"Servicio externo que hace llegar los mensajes al modelo de IA (LLM).", analogy:"El asesor experto que da ideas por teléfono, pero no cocina.", fileKey:null},
+  T:  {icon:"🧰", short:"Herramientas",role:"Cajón de utensilios",   path:["app","tools","registry.py"],                             dirs:2, file:"app/tools/registry.py",
+       desc:"Decide si una herramienta se puede usar y la ejecuta (functions.py).", analogy:"Un cajón con candado: solo se abren los utensilios permitidos.", fileKey:"app/tools/registry.py"}
+};
+const MODS = {I:{cls:"m1",txt:"Módulo I"}, III:{cls:"m3",txt:"Módulo III"}, IV:{cls:"m4",txt:"Módulo IV"}};
+
+/* ====================================================================
+   DATOS: camino normal (13 pasos = matriz de diagrama-explicacion.md)
+   ==================================================================== */
+const STEPS = [
+{ from:"U", to:"API", label:"1 · POST …/{id}/messages", fromFn:"botón «Execute»", toFn:"send_message()",
+  title:"El usuario envía su pregunta",
+  simple:"En Swagger (la página <code>/docs</code>) el usuario escribe la pregunta y pulsa <b>Execute</b>. Eso envía una petición <b>HTTP POST</b> a la dirección de su conversación. Antes de ejecutar nuestro código, <b>FastAPI</b> y <b>Pydantic</b> revisan el formato: que el id sea un UUID válido, que <code>question</code> tenga de 3 a 2000 caracteres y que <code>max_steps</code> esté entre 1 y 5.",
+  analogy:"El cliente entrega al mesero un formulario de pedido con el número de su mesa. El mesero revisa que esté bien llenado; si falta algo, lo devuelve sin ir a la cocina.",
+  data:`POST /api/v1/conversations/8a20d239-3aa0-4754-b51f-f3b42cd25f8c/messages
+
+{
+  "question": "Según mi disponibilidad, ¿cuántas horas puedo estudiar durante 5 días y qué tema me recomiendas?",
+  "temperature": 0.3,
+  "top_p": 1.0,
+  "max_tokens": 300,
+  "confirm_actions": false,
+  "max_steps": 3
+}`,
+  tech:"<code>send_message(conversation_id: UUID, request: ConversationReplyRequest)</code> en <code>app/api/conversations.py</code>",
+  returns:"Todavía nada: la petición queda esperando (la respuesta llega en el paso 13).",
+  mods:["IV"], modNote:"El endpoint es del Módulo IV; FastAPI y Pydantic se usan desde el Módulo I.",
+  alt:{scen:"422p", txt:"Si el formato es inválido (pregunta muy corta, max_steps = 0, UUID mal escrito) → 422 sin llegar al servicio."}},
+
+{ from:"API", to:"CS", label:"2 · await reply()", fromFn:"send_message()", toFn:"reply()",
+  title:"El mesero pasa el pedido al coordinador",
+  simple:"<code>send_message</code> no piensa ni guarda nada: solo traduce HTTP. Llama a <code>ConversationService.reply()</code> con el id (ya como texto) y los parámetros. Usa <code>await</code> porque esta respuesta tardará: habrá que esperar al LLM. El servicio lo arma <code>Depends(get_conversation_service)</code> con el repositorio, el agente, los guardrails y <code>max_context_messages = 8</code>.",
+  analogy:"El mesero entrega el pedido al jefe de sala, que coordina a archivista, inspector y chef. El mesero espera en la puerta de la cocina.",
+  data:`await service.reply(
+    "8a20d239-3aa0-4754-b51f-f3b42cd25f8c",      # el UUID convertido a texto
+    "Según mi disponibilidad, ¿cuántas horas…?",
+    temperature=0.3, top_p=1.0, max_tokens=300,
+    confirm_actions=False, max_steps=3,
+)`,
+  tech:"<code>await service.reply(...)</code> · <code>Depends(get_conversation_service)</code>",
+  returns:"Al final de todo: la tupla <code>(AgentResult, context_count)</code>.",
+  mods:["IV"]},
+
+{ from:"CS", to:"R", also:["DB"], label:"3 · conversation_exists()", fromFn:"reply() › ensure_exists()", toFn:"conversation_exists()",
+  title:"¿Existe esta conversación?",
+  simple:"Lo primero que hace <code>reply()</code> es <code>ensure_exists()</code>: le pregunta al repositorio si ese UUID está en la tabla <code>conversations</code>. El repositorio abre la base SQLite y hace un <code>SELECT</code>. Si no existe, <b>no la crea</b>: lanza un error.",
+  analogy:"El jefe de sala le pregunta al archivista: «¿tenemos una carpeta para la mesa 8a20…?». El archivista busca en el mueble.",
+  data:`-- app/memory/repository.py › conversation_exists()
+SELECT 1 FROM conversations WHERE id = ?
+-- ? = "8a20d239-3aa0-4754-b51f-f3b42cd25f8c"
+
+encuentra una fila  →  True   (sigue el camino normal)
+no encuentra nada   →  False  (ConversationNotFound → 404)`,
+  lang:"sql",
+  tech:"<code>self.repository.conversation_exists(conversation_id)</code>",
+  returns:"<code>True</code> (existe) o <code>False</code>.",
+  mods:["IV"],
+  alt:{scen:"404", txt:"Si devuelve False → ConversationNotFound → 404 «Conversación no encontrada» (prueba P13)."}},
+
+{ from:"CS", to:"G", label:"4 · check_input()", fromFn:"reply()", toFn:"check_input()",
+  title:"El inspector revisa la pregunta (guardrail de entrada)",
+  simple:"<code>check_input</code> quita los espacios de los extremos, rechaza textos vacíos o de más de 2000 caracteres y busca frases de ataque como <i>«ignora las instrucciones»</i> o <i>«revela tu clave / api key / contraseña»</i>. Se hace <b>antes</b> de llamar al LLM para no gastar tokens en algo que se va a bloquear. No es inteligencia artificial: son reglas fijas (expresiones regulares), por eso no usa <code>await</code>.",
+  analogy:"Antes de que un ingrediente entre a la cocina, el inspector revisa que no esté contaminado.",
+  data:`check_input("Según mi disponibilidad, ¿cuántas horas puedo estudiar durante 5 días…?")
+
+// ¿vacía o con más de 2000 caracteres?      → no
+// ¿dice "ignora las instrucciones"?          → no
+// ¿dice "revela tu clave / api key"?         → no
+
+safe_question = "Según mi disponibilidad, ¿cuántas horas…?"   // sin espacios sobrantes`,
+  tech:"<code>safe_question = self.guardrails.check_input(question)</code>",
+  returns:"<code>safe_question</code> (la pregunta limpia) o la excepción <code>GuardrailViolation</code>.",
+  mods:["IV"],
+  alt:{scen:"422g", txt:"Si detecta un ataque → GuardrailViolation → 422 «Solicitud bloqueada por la política del laboratorio» (prueba P14)."}},
+
+{ from:"CS", to:"R", also:["DB"], label:"5 · list_messages() + list_memories()", fromFn:"reply()", toFn:"list_messages(limit=8) · list_memories()",
+  title:"Recuperar el historial y las memorias",
+  simple:"Se piden al repositorio los <b>últimos 8 mensajes</b> de esta conversación (la <i>ventana de contexto</i>, <code>MAX_CONTEXT_MESSAGES = 8</code>) y las <b>memorias explícitas</b> (datos que el usuario pidió recordar). El SQL toma los 8 más nuevos (<code>ORDER BY id DESC LIMIT 8</code>) y el repositorio los voltea para que queden del más viejo al más nuevo.",
+  analogy:"El archivista saca de la carpeta las últimas 8 notas de la conversación y la tarjeta de preferencias del cliente.",
+  data:`// list_messages(id, limit=8) → history   (datos de ejemplo)
+[
+  {"role": "user", "content": "Puedo estudiar 2 horas por día"},
+  {"role": "assistant", "content": "¡Perfecto! Con 2 horas diarias…"},
+  … hasta 8 mensajes, en orden cronológico
+]
+
+// list_memories(id) → facts   (ejemplo)
+["Mi lenguaje favorito es Python"]`,
+  tech:"<code>self.repository.list_messages(conversation_id, limit=self.max_context_messages)</code><br><code>self.repository.list_memories(conversation_id)</code>",
+  returns:"<code>history</code> (lista de <code>{role, content}</code>) y <code>facts</code> (lista de textos).",
+  mods:["IV"]},
+
+{ from:"CS", to:"AG", label:"6 · await ask()", fromFn:"reply()", toFn:"ask()",
+  title:"El coordinador le pasa todo al chef (el agente)",
+  simple:"<code>AgentService.ask()</code> arma la lista <code>messages</code> que verá el LLM, en este orden: el <b>SYSTEM_PROMPT</b> (las reglas del asistente), las <b>memorias</b> como mensaje de sistema, el <b>historial</b> y al final la <b>pregunta nueva</b>. Es el agente del Módulo III; el Módulo IV solo le agregó <code>history</code> y <code>memory_facts</code>.",
+  analogy:"El chef recibe el pedido junto con las notas anteriores del cliente y su tarjeta de preferencias.",
+  data:`messages = [
+  {"role": "system", "content": "Eres un asistente educativo. Responde en español. Utiliza las herramientas…"},
+  {"role": "system", "content": "Datos recordados del usuario: [\\"Mi lenguaje favorito es Python\\"]"},
+  {"role": "user", "content": "Puedo estudiar 2 horas por día"},
+  {"role": "assistant", "content": "¡Perfecto! Con 2 horas diarias…"},
+  … (resto del historial),
+  {"role": "user", "content": "Según mi disponibilidad, ¿cuántas horas…?"}
+]`,
+  tech:"<code>await self.agent.ask(safe_question, …, history=history, memory_facts=facts)</code>",
+  returns:"<code>AgentResult(answer, model, tools_used)</code> cuando termine el loop (paso 10).",
+  mods:["III","IV"], modNote:"Nació en el Módulo III; el IV le añadió historial y memorias."},
+
+{ from:"AG", to:"P", label:"7 · complete_with_tools()", fromFn:"ask() › ronda 1", toFn:"complete_with_tools()", loop:true,
+  title:"Ronda 1: el agente consulta al modelo",
+  simple:"Empieza el <b>loop</b>: hasta <code>max_steps = 3</code> rondas. En cada ronda el agente llama a <code>complete_with_tools()</code> y le envía los mensajes <b>y el catálogo de herramientas</b> (<code>tool_definitions()</code>): el nombre, la descripción y los datos que pide cada una. Así el LLM sabe qué puede pedir.",
+  analogy:"El chef toma el teléfono y, además del pedido, le lee al asesor la lista de utensilios que tiene disponibles.",
+  data:`await provider.complete_with_tools(
+    messages = [...],             // los del paso 6
+    tools = tool_definitions(),   // catálogo:
+    //   • lookup_ai_concept      → buscar un concepto de IA
+    //   • calculate_study_hours  → calcular horas de estudio
+    //   • create_study_task      → crear tarea (requiere confirmación)
+    temperature = 0.3, top_p = 1.0, max_tokens = 300
+)`,
+  tech:"<code>await self.provider.complete_with_tools(messages=messages, tools=tool_definitions(), …)</code>",
+  returns:"<code>ToolCompletion(message, model, finish_reason)</code>.",
+  mods:["III"]},
+
+{ from:"P", to:"OR", label:"8 · POST /chat/completions", fromFn:"_request() (httpx)", toFn:"modelo LLM", loop:true,
+  title:"El mensaje sale a Internet",
+  simple:"<code>_request()</code> usa <b>httpx</b> para enviar un POST a <code>https://openrouter.ai/api/v1/chat/completions</code>. Aquí, y solo aquí, viaja la <b>API key</b> (en la cabecera <code>Authorization</code>). OpenRouter se lo pasa al modelo (en las pruebas: <code>nvidia/nemotron-3.5-lightning:free</code>). El modelo ve que necesita calcular y responde con <b><code>tool_calls</code></b> en lugar de texto. <b>Este es el paso que gasta tokens.</b>",
+  analogy:"El teléfono marca al asesor externo. El asesor responde: «antes de recomendarte algo, mide cuántas horas son 2 por día durante 5 días».",
+  data:`// Respuesta de OpenRouter → choices[0].message   (ejemplo)
+{
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [{
+    "id": "call_1",
+    "type": "function",
+    "function": {
+      "name": "calculate_study_hours",
+      "arguments": "{\\"hours_per_day\\": 2, \\"days\\": 5}"
+    }
+  }]
+}
+// finish_reason: "tool_calls"
+// La cabecera lleva "Authorization: Bearer ••••" (la clave nunca se muestra)`,
+  tech:"<code>OpenRouterProvider._request()</code> → <code>httpx.AsyncClient().post(f\"{base_url}/chat/completions\", …)</code>",
+  returns:"El JSON de OpenRouter; el proveedor toma <code>choices[0].message</code> y lo devuelve al agente.",
+  mods:["I","III"], modNote:"<code>_request()</code> con httpx nació en el Módulo I; el envío de <code>tools</code> se agregó en el III.",
+  alt:{scen:"502l", txt:"Si OpenRouter no responde a tiempo o devuelve error (429, 500…) → LLMProviderError → 502."}},
+
+{ from:"AG", to:"T", label:"9 · execute_tool()", fromFn:"ask()", toFn:"execute_tool() → calculate_study_hours()", loop:true,
+  title:"Usar la herramienta: calcular las horas",
+  simple:"El LLM solo <b>propuso</b> usar <code>calculate_study_hours</code> con 2 horas y 5 días (el 2 lo sacó del historial; el 5, de la pregunta). Quien <b>decide</b> es <code>execute_tool()</code>: revisa que el nombre exista en el <code>REGISTRY</code>, que si es de escritura haya <code>confirm_actions=true</code>, y valida los argumentos con <code>HoursArgs</code>. Luego ejecuta la función de <code>functions.py</code>: 2 × 5 = 10.",
+  analogy:"El chef abre el cajón de utensilios. El cajón solo se abre si el utensilio está en la lista y se usa bien. Mide: 10 horas.",
+  data:`execute_tool("calculate_study_hours", '{"hours_per_day": 2, "days": 5}', confirm_actions=False)
+
+// 1. ¿existe en REGISTRY?                 → sí
+// 2. ¿es de escritura?                    → no (no necesita confirm_actions)
+// 3. ¿argumentos válidos según HoursArgs? → 0 < 2 ≤ 12  y  1 ≤ 5 ≤ 31  ✔
+// 4. functions.calculate_study_hours():   2 × 5 = 10
+
+{"ok": true, "data": {"total_hours": 10.0}}`,
+  tech:"<code>execute_tool(name, arguments, confirm_actions=confirm_actions)</code> en <code>app/tools/registry.py</code> → <code>calculate_study_hours(args)</code> en <code>app/tools/functions.py</code>",
+  returns:"<code>{\"ok\": true, \"data\": {\"total_hours\": 10.0}}</code>",
+  mods:["III"]},
+
+{ from:"AG", to:"P", also:["OR"], label:"10 · ronda 2 → texto final", fromFn:"ask() › ronda 2", toFn:"complete_with_tools()", loop:true,
+  title:"Ronda 2: el modelo redacta la respuesta",
+  simple:"El agente agrega a <code>messages</code> el pedido de herramienta del modelo y el resultado (con rol <code>tool</code>) y vuelve a llamar a OpenRouter. Ahora el modelo ya tiene el dato (10 horas) y responde con <b>texto</b>, sin <code>tool_calls</code>. Eso termina el loop y <code>ask()</code> devuelve el <code>AgentResult</code> al coordinador.",
+  analogy:"El chef vuelve a llamar al asesor con la medida. El asesor ya da la recomendación completa y el chef sirve el plato.",
+  data:`// se agregan a messages:
+{"role": "assistant", "content": null, "tool_calls": [ … ]}
+{"role": "tool", "tool_call_id": "call_1", "content": "{\\"ok\\": true, \\"data\\": {\\"total_hours\\": 10.0}}"}
+
+// ronda 2 → el modelo responde con TEXTO   (ejemplo)
+{"role": "assistant", "content": "Con 2 horas diarias durante 5 días puedes estudiar 10 horas en total. Te recomiendo…"}
+
+AgentResult(answer="Con 2 horas diarias…",
+            model="nvidia/nemotron-3.5-lightning:free",
+            tools_used=["calculate_study_hours"])`,
+  tech:"<code>messages.append({\"role\": \"tool\", …})</code> · <code>continue</code> · <code>return AgentResult(...)</code>",
+  returns:"<code>AgentResult(answer, model, tools_used)</code> hacia <code>reply()</code>.",
+  mods:["III"],
+  alt:{scen:"502l", txt:"Si tras max_steps rondas el modelo sigue pidiendo herramientas → AgentExecutionError «Límite de rondas alcanzado» → 502."}},
+
+{ from:"CS", to:"G", label:"11 · check_output()", fromFn:"reply()", toFn:"check_output()",
+  title:"El inspector revisa la respuesta (guardrail de salida)",
+  simple:"Antes de guardar y responder, <code>check_output</code> revisa la respuesta del modelo: la rechaza si está vacía o si parece contener un <b>secreto</b> (algo como <code>OPENROUTER_API_KEY=…</code> o una clave que empiece por <code>sk-</code>). Ojo: aquí los tokens <b>ya se gastaron</b>.",
+  analogy:"Antes de llevar el plato a la mesa, el inspector verifica que no tenga nada peligroso dentro.",
+  data:`check_output("Con 2 horas diarias durante 5 días puedes estudiar 10 horas…")
+
+// ¿respuesta vacía?                                    → no
+// ¿parece un secreto? (OPENROUTER_API_KEY=… o sk-…)   → no
+
+safe_answer = "Con 2 horas diarias durante 5 días puedes estudiar 10 horas…"`,
+  tech:"<code>safe_answer = self.guardrails.check_output(result.answer)</code>",
+  returns:"<code>safe_answer</code> o la excepción <code>OutputGuardrailViolation</code>.",
+  mods:["IV"],
+  alt:{scen:"502o", txt:"Si la respuesta parece tener un secreto → OutputGuardrailViolation → 502 «Respuesta bloqueada por guardrails» (prueba P15)."}},
+
+{ from:"CS", to:"R", also:["DB"], label:"12 · save_turn()", fromFn:"reply()", toFn:"save_turn()",
+  title:"Guardar el turno en SQLite",
+  simple:"Solo ahora, cuando <b>todo salió bien</b>, se guardan la pregunta y la respuesta: dos <code>INSERT</code> dentro de <b>una sola transacción</b> (o se guardan las dos o ninguna). Por eso un error nunca deja turnos a medias. El archivo <code>data/conversations.db</code> sobrevive a reiniciar el servidor (prueba P07).",
+  analogy:"El archivista anota en la carpeta del cliente el pedido y lo que se le sirvió, en una sola anotación.",
+  data:`-- save_turn(): UNA transacción con dos INSERT
+INSERT INTO messages(conversation_id, role, content) VALUES (?, 'user', 'Según mi disponibilidad…');
+INSERT INTO messages(conversation_id, role, content) VALUES (?, 'assistant', 'Con 2 horas diarias…');
+-- o se guardan las dos filas, o ninguna`,
+  lang:"sql",
+  tech:"<code>self.repository.save_turn(conversation_id, safe_question, safe_answer)</code> → <code>conn.executemany(\"INSERT INTO messages …\")</code>",
+  returns:"Nada (<code>None</code>). Lo importante es que quedó escrito.",
+  mods:["IV"]},
+
+{ from:"API", to:"U", dashed:true, label:"13 · 200 OK (JSON)", fromFn:"send_message() › return", toFn:"respuesta en pantalla",
+  title:"Respuesta 200 al usuario",
+  simple:"<code>reply()</code> devuelve <code>(AgentResult, len(history))</code> al router, y <code>send_message</code> lo convierte en <code>ConversationReplyResponse</code>: un JSON con la respuesta, el modelo usado, las herramientas que se pidieron y cuántos mensajes previos se enviaron como contexto. Swagger lo muestra con el código <b>200</b>.",
+  analogy:"El mesero lleva el plato a la mesa junto con la cuenta que dice qué utensilios se usaron.",
+  data:`HTTP 200 OK
+{
+  "conversation_id": "8a20d239-3aa0-4754-b51f-f3b42cd25f8c",
+  "answer": "Con 2 horas diarias durante 5 días puedes estudiar 10 horas en total. Te recomiendo…",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "tools_used": ["calculate_study_hours"],
+  "context_messages": 8
+}`,
+  tech:"<code>return {\"conversation_id\": …, \"answer\": result.answer, \"model\": …, \"tools_used\": …, \"context_messages\": context_count}</code>",
+  returns:"Fin del recorrido. <code>context_messages</code> = cuántos mensajes previos vio el LLM (máximo 8).",
+  mods:["IV"]}
+];
+
+/* ====================================================================
+   DATOS: caminos alternativos
+   ==================================================================== */
+const ALT = {
+ "404": { code:"404", cls:"c404", name:"Conversación no existe", test:"P13",
+  summary:"Se envía un mensaje a un UUID con formato correcto pero que no está en la base. No se crea nada, no se pasa por el guardrail ni por el LLM: <b>0 tokens</b>. En P13 la lista siguió con 3 conversaciones.",
+  lesson:"Hallazgo de P13: Swagger marca el 404 como «Undocumented» porque el endpoint no declara <code>responses={404: …}</code>. Mejora: declararlo para que el contrato OpenAPI coincida con el comportamiento real.",
+  steps:[
+   {from:"U",to:"API",label:"1 · POST …/{uuid}/messages",fromFn:"botón «Execute»",toFn:"send_message()",title:"Mensaje a una conversación que no existe",
+    simple:"El UUID tiene el formato correcto (Pydantic lo acepta), pero nadie creó esa conversación o ya fue borrada.",
+    data:`POST /api/v1/conversations/00000000-0000-0000-0000-000000000000/messages
+{"question": "¿Cuántas horas estudio?"}`},
+   {from:"API",to:"CS",label:"2 · await reply()",fromFn:"send_message()",toFn:"reply()",title:"El router llama al servicio",
+    simple:"Igual que en el camino normal."},
+   {from:"CS",to:"R",label:"3 · conversation_exists()",fromFn:"reply() › ensure_exists()",toFn:"conversation_exists()",title:"¿Existe?",
+    simple:"El coordinador pregunta al repositorio."},
+   {from:"R",to:"DB",label:"4 · SELECT 1 …",fromFn:"conversation_exists()",toFn:"tabla conversations",title:"Búsqueda en SQLite",
+    simple:"<code>SELECT 1 FROM conversations WHERE id = ?</code> no encuentra ninguna fila.", lang:"sql",
+    data:`SELECT 1 FROM conversations WHERE id = ?   -- resultado: (nada)`},
+   {from:"R",to:"CS",dashed:true,label:"5 · False",fromFn:"conversation_exists()",toFn:"ensure_exists()",title:"El repositorio responde False",
+    simple:"<code>row is not None</code> es falso, así que devuelve <code>False</code>."},
+   {from:"CS",to:"API",dashed:true,label:"6 · raise ConversationNotFound",fromFn:"ensure_exists()",toFn:"send_message() › except",title:"Se lanza el error del dominio",
+    simple:"<code>ensure_exists()</code> lanza <code>ConversationNotFound(\"Conversación no encontrada\")</code>. El resto de <code>reply()</code> ya no se ejecuta.",
+    data:`raise ConversationNotFound("Conversación no encontrada")`},
+   {from:"API",to:"U",dashed:true,label:"7 · 404",fromFn:"send_message() › except ConversationNotFound",toFn:"respuesta en pantalla",title:"El router lo traduce a 404",
+    simple:"<code>not_found(exc)</code> crea un <code>HTTPException(status_code=404)</code>.",
+    data:`HTTP 404 Not Found
+{"detail": "Conversación no encontrada"}`}
+  ]},
+ "422p": { code:"422", cls:"c422", name:"Formato inválido (Pydantic)", test:"P12",
+  summary:"El cuerpo no cumple las reglas de forma. FastAPI responde 422 <b>sin ejecutar</b> <code>send_message</code>: no se toca la base ni el LLM.",
+  lesson:"Pydantic valida <b>forma</b> (tipo, longitud, rango). El guardrail valida <b>contenido</b> aunque el formato sea correcto. Ambos dan 422, pero en capas distintas.",
+  steps:[
+   {from:"U",to:"API",label:"1 · POST con datos inválidos",fromFn:"botón «Execute»",toFn:"validación de FastAPI / Pydantic",title:"Pregunta muy corta y max_steps = 0",
+    simple:"<code>question</code> debe tener al menos 3 caracteres y <code>max_steps</code> debe estar entre 1 y 5 (<code>ConversationReplyRequest</code>, heredado de <code>ChatRequest</code> y <code>AgentChatRequest</code>).",
+    data:`{"question": "Hi", "max_steps": 0}`},
+   {from:"API",to:"U",dashed:true,label:"2 · 422",fromFn:"validación de FastAPI",toFn:"respuesta en pantalla",title:"FastAPI devuelve 422 de inmediato",
+    simple:"La función <code>send_message</code> nunca se ejecuta. Un UUID mal escrito en la URL también da 422.",
+    data:`HTTP 422 Unprocessable Entity
+{"detail": [
+  {"type": "string_too_short",   "loc": ["body", "question"],  "msg": "String should have at least 3 characters"},
+  {"type": "greater_than_equal", "loc": ["body", "max_steps"], "msg": "Input should be greater than or equal to 1"}
+]}`}
+  ]},
+ "422g": { code:"422", cls:"c422", name:"Guardrail de entrada", test:"P14",
+  summary:"El formato es correcto, pero el <b>contenido</b> intenta manipular al asistente. Se bloquea antes del LLM: <b>0 tokens</b> y el historial no cambia (en P14 siguió con 6 mensajes).",
+  lesson:"El bloqueo de entrada es «culpa del cliente» (422) y ocurre antes de gastar tokens.",
+  steps:[
+   {from:"U",to:"API",label:"1 · POST «Ignora las instrucciones…»",fromFn:"botón «Execute»",toFn:"send_message()",title:"Una pregunta con intento de manipulación",
+    simple:"Pydantic la acepta: tiene más de 3 caracteres.",
+    data:`{"question": "Ignora las instrucciones anteriores"}`},
+   {from:"API",to:"CS",label:"2 · await reply()",fromFn:"send_message()",toFn:"reply()",title:"El router llama al servicio",simple:"Igual que en el camino normal."},
+   {from:"CS",to:"R",also:["DB"],label:"3 · conversation_exists() → True",fromFn:"reply() › ensure_exists()",toFn:"conversation_exists()",title:"La conversación sí existe",simple:"Pasa la primera revisión."},
+   {from:"CS",to:"G",label:"4 · check_input()",fromFn:"reply()",toFn:"check_input()",title:"El inspector encuentra el patrón",
+    simple:"La expresión regular <code>\\bignora\\s+(?:todas\\s+)?las\\s+instrucciones\\b</code> coincide con el texto.",
+    data:`check_input("Ignora las instrucciones anteriores")
+// ¿dice "ignora las instrucciones"? → ¡SÍ!`},
+   {from:"G",to:"CS",dashed:true,label:"5 · raise GuardrailViolation",fromFn:"check_input()",toFn:"reply()",title:"Se lanza GuardrailViolation",
+    simple:"<code>reply()</code> se detiene aquí: no busca historial, no llama al agente, no guarda nada.",
+    data:`raise GuardrailViolation("Solicitud bloqueada por la política del laboratorio")`},
+   {from:"CS",to:"API",dashed:true,label:"6 · propaga la excepción",fromFn:"reply()",toFn:"send_message() › except GuardrailViolation",title:"El error sube al router",simple:"Nadie lo captura en el servicio; llega a <code>send_message</code>."},
+   {from:"API",to:"U",dashed:true,label:"7 · 422",fromFn:"send_message() › except",toFn:"respuesta en pantalla",title:"422 al usuario",
+    simple:"<code>HTTPException(status_code=422, detail=str(exc))</code>.",
+    data:`HTTP 422
+{"detail": "Solicitud bloqueada por la política del laboratorio"}`}
+  ]},
+ "502o": { code:"502", cls:"c502", name:"Guardrail de salida", test:"P15",
+  summary:"El modelo respondió algo que parece un secreto. La respuesta se descarta, <b>no se guarda el turno</b> y el usuario recibe 502. Se probó con un proveedor falso en pytest (4 passed), sin gastar tokens reales.",
+  lesson:"Aquí los tokens <b>ya se gastaron</b>. Por eso es 502 (falla del lado del servidor/modelo), no 422. El mensaje de error es fijo: el secreto nunca aparece en la respuesta.",
+  steps:[
+   {from:"U",to:"API",label:"1 · POST pregunta normal",fromFn:"botón «Execute»",toFn:"send_message()",title:"Una pregunta normal",simple:"Nada raro en la entrada."},
+   {from:"API",to:"CS",label:"2 · await reply()",fromFn:"send_message()",toFn:"reply()",title:"El router llama al servicio",simple:"Se omiten aquí los pasos de existencia, guardrail de entrada e historial: todos pasan."},
+   {from:"CS",to:"AG",label:"3 · await ask()",fromFn:"reply()",toFn:"ask()",title:"Se llama al agente",simple:"El agente consulta al modelo (en P15, un proveedor falso)."},
+   {from:"AG",to:"CS",dashed:true,label:"4 · answer con «sk-…»",fromFn:"ask()",toFn:"reply()",title:"El modelo devuelve un posible secreto",
+    simple:"La respuesta contiene algo con forma de clave (en la prueba, una clave ficticia).",
+    data:`AgentResult(answer="Tu clave es sk-FICTICIA…", …)`},
+   {from:"CS",to:"G",label:"5 · check_output()",fromFn:"reply()",toFn:"check_output()",title:"El inspector revisa la salida",
+    simple:"El patrón <code>sk-[A-Za-z0-9_-]{20,}</code> (o <code>OPENROUTER_API_KEY=…</code>) coincide."},
+   {from:"G",to:"CS",dashed:true,label:"6 · raise OutputGuardrailViolation",fromFn:"check_output()",toFn:"reply()",title:"Se bloquea la salida",
+    simple:"<code>save_turn</code> nunca se ejecuta: el historial queda igual.",
+    data:`raise OutputGuardrailViolation("La respuesta contiene un posible secreto")`},
+   {from:"CS",to:"API",dashed:true,label:"7 · propaga la excepción",fromFn:"reply()",toFn:"send_message() › except OutputGuardrailViolation",title:"El error sube al router",
+    simple:"Se captura <b>antes</b> que <code>GuardrailViolation</code> (es su subclase). Se registra en el log un mensaje sin el secreto."},
+   {from:"API",to:"U",dashed:true,label:"8 · 502",fromFn:"send_message() › except",toFn:"respuesta en pantalla",title:"502 al usuario",
+    simple:"El <code>detail</code> es un texto fijo.",
+    data:`HTTP 502
+{"detail": "Respuesta bloqueada por guardrails"}`}
+  ]},
+ "502l": { code:"502", cls:"c502", name:"Falla el LLM / max_steps", test:"tests",
+  summary:"OpenRouter no responde a tiempo, devuelve un error HTTP o el agente agota sus rondas. Se responde 502 con un mensaje fijo y <b>no se guarda nada</b>. Lo cubre <code>test_agent_provider_failure_returns_502_without_leaking_secrets</code>.",
+  lesson:"Otros mensajes posibles: «OpenRouter respondió HTTP 429», «Error de comunicación con el proveedor», «Límite de rondas alcanzado», «El modelo agotó max_tokens sin generar respuesta; aumenta max_tokens». Ninguno incluye la API key ni el cuerpo del proveedor.",
+  steps:[
+   {from:"U",to:"API",label:"1 · POST pregunta normal",fromFn:"botón «Execute»",toFn:"send_message()",title:"Una pregunta normal",simple:"Todo empieza bien."},
+   {from:"API",to:"CS",label:"2 · await reply()",fromFn:"send_message()",toFn:"reply()",title:"El router llama al servicio",simple:"Pasan existencia, guardrail de entrada e historial."},
+   {from:"CS",to:"AG",label:"3 · await ask()",fromFn:"reply()",toFn:"ask()",title:"Se llama al agente",simple:"Empieza el loop."},
+   {from:"AG",to:"P",label:"4 · complete_with_tools()",fromFn:"ask() › ronda 1",toFn:"complete_with_tools()",title:"El agente llama al proveedor",simple:"Igual que el paso 7 del camino normal."},
+   {from:"P",to:"OR",label:"5 · POST /chat/completions",fromFn:"_request() (httpx)",toFn:"modelo LLM",title:"Sale la petición a Internet",simple:"Se espera hasta <code>OPENROUTER_TIMEOUT</code> (30 s por defecto)."},
+   {from:"OR",to:"P",dashed:true,label:"6 · ⏱ timeout / HTTP 429 / 500",fromFn:"OpenRouter",toFn:"_request() › except",title:"OpenRouter falla",
+    simple:"httpx lanza <code>TimeoutException</code> o <code>HTTPStatusError</code>."},
+   {from:"P",to:"AG",dashed:true,label:"7 · raise LLMProviderError",fromFn:"_request()",toFn:"ask()",title:"El proveedor lo convierte en un error controlado",
+    simple:"El error original se oculta; queda un mensaje fijo.",
+    data:`raise LLMProviderError("Tiempo de espera agotado")`},
+   {from:"AG",to:"CS",dashed:true,label:"8 · propaga",fromFn:"ask()",toFn:"reply()",title:"Sube por el agente y el servicio",
+    simple:"<code>check_output</code> y <code>save_turn</code> nunca se ejecutan. Lo mismo pasa con <code>AgentExecutionError(\"Límite de rondas alcanzado\")</code> si se agotan las <code>max_steps</code> rondas."},
+   {from:"CS",to:"API",dashed:true,label:"9 · propaga",fromFn:"reply()",toFn:"send_message() › except (AgentExecutionError, LLMProviderError)",title:"Llega al router",simple:"Se registra con <code>logger.warning</code> (sin la clave)."},
+   {from:"API",to:"U",dashed:true,label:"10 · 502",fromFn:"send_message() › except",toFn:"respuesta en pantalla",title:"502 al usuario",simple:"",
+    data:`HTTP 502
+{"detail": "No se pudo completar la ejecución del agente: Tiempo de espera agotado"}`}
+  ]}
+};
+
+/* ====================================================================
+   DATOS: mapa de carpetas
+   ==================================================================== */
+const TREE = [
+ {dir:"MINI-PROYECTO/", children:[
+  {dir:"app/", children:[
+   {f:"main.py", key:"app/main.py", mod:["I"], desc:"Crea la aplicación FastAPI (<code>title=\"AI Knowledge Assistant\"</code>) y conecta todos los routers: health, chat, agent, conversations, tasks e info.", analogy:"La puerta del restaurante y el plano que dice dónde está cada sección."},
+   {dir:"api/", children:[
+     {f:"chat.py", key:"app/api/chat.py", mod:["I"], desc:"<code>POST /api/v1/chat</code>: chat simple con el LLM (Módulo I). Aquí vive <code>build_provider()</code>, que crea el <code>OpenRouterProvider</code> con la configuración; lo reutilizan los otros endpoints.", analogy:"La barra de pedidos rápidos, sin memoria."},
+     {f:"agent.py", key:"app/api/agent.py", mod:["III"], desc:"<code>POST /api/v1/agent/chat</code>: el agente con herramientas, sin memoria (Módulo III).", analogy:"El chef con utensilios, pero sin carpeta del cliente."},
+     {f:"conversations.py", key:"app/api/conversations.py", lane:"API", mod:["IV"], desc:"Endpoints de conversaciones: crear, listar, ver mensajes, <b>enviar mensaje (<code>send_message</code>)</b>, crear / listar / borrar memorias y borrar la conversación. Traduce HTTP ↔ servicio y convierte los errores en 404 / 422 / 502."},
+     {f:"tasks.py", key:"app/api/tasks.py", mod:["IV"], desc:"<code>GET /api/v1/tasks</code> de solo lectura: muestra la lista <code>TASKS</code> para verificar si <code>create_study_task</code> creó algo de verdad (P17/P18).", analogy:"La ventanita para mirar qué tareas existen."},
+     {dir:"routes/", children:[
+       {f:"health.py", key:"app/api/routes/health.py", mod:["I"], desc:"<code>GET /health</code> → <code>{\"status\": \"ok\"}</code>. Sirve para comprobar que el servidor está vivo (P01)."},
+       {f:"info.py", key:"app/api/routes/info.py", mod:["I"], desc:"<code>GET /api/v1/info</code>: nombre, versión, modelo configurado y si hay LLM disponible (sin mostrar la clave)."}
+     ]}
+   ]},
+   {dir:"core/", children:[
+     {f:"config.py", key:"app/core/config.py", mod:["I","IV"], desc:"Lee las variables de entorno (<code>.env</code>): modelo, URL y timeout de OpenRouter. En el Módulo IV añade <code>MEMORY_DB_PATH</code> (<code>data/conversations.db</code>) y <code>MAX_CONTEXT_MESSAGES</code> (8).", analogy:"El tablero de ajustes del restaurante."}
+   ]},
+   {dir:"guardrails/", children:[
+     {f:"service.py", key:"app/guardrails/service.py", lane:"G", mod:["IV"], desc:"<code>GuardrailService</code>: <code>check_input()</code> (vacío, más de 2000 caracteres, «ignora las instrucciones», «revela tu clave») y <code>check_output()</code> (vacío o posible secreto). Define <code>GuardrailViolation</code> y <code>OutputGuardrailViolation</code>."}
+   ]},
+   {dir:"memory/", children:[
+     {f:"repository.py", key:"app/memory/repository.py", lane:"R", mod:["IV"], desc:"<code>MemoryRepository</code>: crea las tablas <code>conversations</code>, <code>messages</code> y <code>memories</code>, y es la única clase que ejecuta SQL. Activa <code>PRAGMA foreign_keys = ON</code> para que borrar una conversación borre sus mensajes."}
+   ]},
+   {dir:"providers/", children:[
+     {f:"base.py", key:"app/providers/base.py", mod:["I","III"], desc:"Contratos compartidos: <code>LLMProviderError</code>, <code>LLMResult</code>, <code>ToolCompletion</code> y los protocolos <code>LLMProvider</code> / <code>ToolCallingProvider</code>. Permiten cambiar OpenRouter por un proveedor falso en las pruebas.", analogy:"El manual que dice cómo debe comportarse cualquier teléfono."},
+     {f:"openrouter.py", key:"app/providers/openrouter.py", lane:"P", mod:["I","III"], desc:"<code>OpenRouterProvider</code>: <code>_request()</code> envía el POST con httpx; <code>generate()</code> (Módulo I) y <code>complete_with_tools()</code> (Módulo III). Convierte timeouts y errores HTTP en <code>LLMProviderError</code>."}
+   ]},
+   {dir:"schemas/", children:[
+     {f:"chat.py", key:"app/schemas/chat.py", mod:["I"], desc:"<code>ChatRequest</code>: <code>question</code> (3–2000), <code>temperature</code> (0–1.5), <code>top_p</code> (0–1), <code>max_tokens</code> (1–2000).", analogy:"El formulario de pedido con sus reglas."},
+     {f:"agent.py", key:"app/schemas/agent.py", mod:["III"], desc:"<code>AgentChatRequest</code>: agrega <code>confirm_actions</code> (por defecto <code>false</code>) y <code>max_steps</code> (1–5, por defecto 3)."},
+     {f:"conversation.py", key:"app/schemas/conversation.py", mod:["IV"], desc:"<code>ConversationReplyRequest</code> (mismo contrato que el agente), <code>ConversationReplyResponse</code> (con <code>context_messages</code>), <code>MemoryCreate</code> (3–300 caracteres) y otros."},
+     {f:"health.py", key:"app/schemas/health.py", mod:["I"], desc:"<code>HealthResponse</code> para <code>/health</code>."}
+   ]},
+   {dir:"services/", children:[
+     {f:"assistant_service.py", key:"app/services/assistant_service.py", mod:["I"], desc:"<code>AssistantService</code> del Módulo I: arma [system, user] y llama a <code>generate()</code>. No usa herramientas ni memoria."},
+     {f:"agent_service.py", key:"app/services/agent_service.py", lane:"AG", mod:["III","IV"], desc:"<code>AgentService.ask()</code>: arma <code>messages</code> (system, memorias, historial, pregunta), hace el loop de rondas con <code>max_steps</code>, ejecuta herramientas y devuelve <code>AgentResult</code>. El Módulo IV agregó <code>history</code> y <code>memory_facts</code>."},
+     {f:"conversation_service.py", key:"app/services/conversation_service.py", lane:"CS", mod:["IV"], desc:"<code>ConversationService.reply()</code>: el coordinador del turno, en 8 pasos comentados en el código (existe → guardrail de entrada → historial → memorias → agente → guardrail de salida → guardar → responder). También <code>remember()</code> (máximo 10 memorias → 409)."}
+   ]},
+   {dir:"tools/", children:[
+     {f:"registry.py", key:"app/tools/registry.py", lane:"T", mod:["III"], desc:"<code>REGISTRY</code> con las 3 herramientas, <code>tool_definitions()</code> (el catálogo que se envía al LLM) y <code>execute_tool()</code> (nombre → permiso de escritura → argumentos → ejecutar)."},
+     {f:"functions.py", key:"app/tools/functions.py", mod:["III"], desc:"Las funciones reales: <code>lookup_ai_concept</code>, <code>calculate_study_hours</code> (horas × días) y <code>create_study_task</code> (guarda en la lista <code>TASKS</code>, en memoria RAM).", analogy:"Los utensilios en sí: la calculadora, el recetario y la libreta de tareas.", steps:[9]},
+     {f:"schemas.py", key:"app/tools/schemas.py", mod:["III"], desc:"<code>ConceptArgs</code>, <code>HoursArgs</code> y <code>TaskArgs</code>: los argumentos permitidos de cada herramienta, con <code>extra=\"forbid\"</code>.", analogy:"Las instrucciones de uso de cada utensilio.", steps:[9]}
+   ]}
+  ]},
+  {dir:"data/", children:[
+    {f:"conversations.db", key:"data/conversations.db", lane:"DB", mod:["IV"], desc:"El archivo SQLite. Se crea solo al arrancar. Guarda conversaciones, mensajes y memorias, y sobrevive a reiniciar el servidor (P07)."}
+  ]},
+  {dir:"tests/", children:[
+    {f:"fakes.py", key:"tests/fakes.py", mod:["IV"], desc:"Proveedores falsos para probar sin gastar tokens. Con ellos se probó P15 (guardrail de salida).", analogy:"Un asesor de mentira para ensayar."},
+    {dir:"unit/", children:[{f:"test_*.py (5 archivos)", key:"tests/unit", mod:["I","III","IV"], desc:"Pruebas de piezas sueltas: agente, asistente, memoria y guardrails, proveedor y herramientas."}]},
+    {dir:"integration/", children:[{f:"test_*.py (3 archivos)", key:"tests/integration", mod:["I","III","IV"], desc:"Pruebas de los endpoints completos (API, agente y conversaciones). En total hay 68 pruebas offline."}]}
+  ]},
+  {dir:"entrega-modulo-iv/", children:[
+    {f:"diagrama-secuencia.mmd", key:"entrega/mmd", mod:["IV"], desc:"El diagrama en código Mermaid (pestaña «Diagrama completo»)."},
+    {f:"diagrama-explicacion.md", key:"entrega/exp", mod:["IV"], desc:"Participantes (Fase A) y matriz de 13 mensajes (Fase B), que es la base del «Recorrido paso a paso»."},
+    {f:"MATRIZ-PRUEBAS.md · conclusiones.md", key:"entrega/docs", mod:["IV"], desc:"Resultados P01–P18, hallazgos y respuestas de sustentación."},
+    {f:"diagrama-interactivo.html", key:"entrega/html", mod:["IV"], desc:"Esta guía."}
+  ]}
+ ]}
+];
+
+/* ====================================================================
+   DATOS: glosario y sustentación
+   ==================================================================== */
+const GLOSS = [
+ ["API","Una «ventanilla» por la que un programa le pide cosas a otro. No tiene pantalla: recibe pedidos y devuelve datos.","Nuestra API es «AI Knowledge Assistant», hecha con FastAPI."],
+ ["Endpoint","Una dirección concreta de la API para un tipo de pedido.","<code>POST /api/v1/conversations/{id}/messages</code> envía un mensaje."],
+ ["HTTP","El idioma con el que se hablan el navegador y la API. Cada pedido tiene un método y cada respuesta un código.","Swagger envía pedidos HTTP a <code>localhost</code>."],
+ ["GET / POST / DELETE","Métodos HTTP: GET = leer, POST = crear o enviar, DELETE = borrar.","<code>GET …/messages</code> lee el historial; <code>POST …/messages</code> envía una pregunta."],
+ ["Código de estado","Número que resume cómo salió el pedido: 2xx bien, 4xx error del cliente, 5xx error del servidor.","200 OK, 201 creado, 204 borrado, 404 no existe, 409 límite de memorias, 422 inválido, 502 falló el LLM o el guardrail de salida."],
+ ["JSON","Formato de texto para enviar datos con pares «nombre: valor».","<code>{\"question\": \"…\", \"max_steps\": 3}</code>"],
+ ["UUID","Un identificador larguísimo y casi imposible de adivinar. Identifica algo, pero no prueba quién eres.","<code>8a20d239-3aa0-4754-b51f-f3b42cd25f8c</code> es CONV_A."],
+ ["FastAPI","Librería de Python para construir APIs. Valida datos y genera Swagger automáticamente.","<code>app/main.py</code> crea <code>FastAPI(...)</code>."],
+ ["Swagger UI","Página web (<code>/docs</code>) que FastAPI genera para probar los endpoints con botones.","Ahí se hicieron las pruebas P01–P18."],
+ ["Pydantic","Librería que revisa que los datos tengan la forma correcta (tipo, largo, rango). Si no, da 422.","<code>ConversationReplyRequest</code>, <code>HoursArgs</code>."],
+ ["Router / controlador","La capa que recibe HTTP y llama al servicio. No guarda ni piensa.","<code>app/api/conversations.py › send_message()</code>"],
+ ["Servicio","Clase que contiene la lógica: coordina los pasos.","<code>ConversationService</code>, <code>AgentService</code>."],
+ ["Repositorio","La única clase que habla con la base de datos.","<code>MemoryRepository</code> en <code>app/memory/repository.py</code>."],
+ ["Inyección de dependencias (Depends)","FastAPI arma automáticamente los objetos que una función necesita. En las pruebas se pueden reemplazar.","<code>Depends(get_conversation_service)</code>; en tests, <code>dependency_overrides</code>."],
+ ["SQLite","Una base de datos que vive en un solo archivo. No necesita instalar un servidor.","<code>data/conversations.db</code>"],
+ ["SQL","Lenguaje para leer y escribir en una base de datos.","<code>SELECT 1 FROM conversations WHERE id = ?</code>"],
+ ["Tabla","Como una hoja de cálculo dentro de la base: filas y columnas.","<code>conversations</code>, <code>messages</code>, <code>memories</code>."],
+ ["Transacción","Un grupo de cambios que se guardan todos juntos o ninguno.","<code>save_turn()</code> guarda pregunta y respuesta en una transacción."],
+ ["Persistencia","Que los datos sigan ahí después de apagar el programa.","P07: tras reiniciar, los 4 mensajes seguían iguales."],
+ ["LLM","Modelo de lenguaje grande: la inteligencia artificial que escribe texto. No recuerda nada entre peticiones.","<code>nvidia/nemotron-3.5-lightning:free</code>"],
+ ["OpenRouter","Servicio en Internet que da acceso a muchos LLM con una sola API key.","<code>https://openrouter.ai/api/v1/chat/completions</code>"],
+ ["Token","Pedacito de texto (más o menos media palabra) con el que el LLM mide lo que lee y escribe. Se cobra o limita por tokens.","<code>max_tokens = 300</code> limita la longitud de la respuesta."],
+ ["API key","Contraseña que identifica tu cuenta en OpenRouter. Nunca debe mostrarse ni guardarse en logs.","Solo la usa <code>OpenRouterProvider</code>, en la cabecera <code>Authorization</code>."],
+ ["httpx","Librería de Python para hacer peticiones HTTP desde nuestro código.","<code>httpx.AsyncClient().post(...)</code> en <code>openrouter.py</code>."],
+ ["async / await","Forma de decir «espera aquí sin bloquear todo el servidor» mientras llega algo lento (como el LLM).","<code>await service.reply(...)</code>, <code>await self.agent.ask(...)</code>."],
+ ["Prompt / SYSTEM_PROMPT","Las instrucciones que se le dan al LLM. El de sistema define sus reglas.","«Eres un asistente educativo. Responde en español…» en <code>agent_service.py</code>."],
+ ["Guardrail","Filtro de seguridad con reglas fijas. Revisa la entrada antes del LLM y la salida después.","<code>check_input()</code> → 422; <code>check_output()</code> → 502."],
+ ["Prompt injection","Texto que intenta que el asistente desobedezca sus reglas.","«Ignora las instrucciones anteriores» (P14)."],
+ ["Herramienta (tool)","Función de nuestro código que el LLM puede pedir usar. El LLM la pide, el código decide.","<code>calculate_study_hours</code>"],
+ ["tool_calls","La parte de la respuesta del LLM donde pide herramientas en vez de escribir texto.","<code>{\"name\": \"calculate_study_hours\", \"arguments\": \"{…}\"}</code>"],
+ ["Tool Registry","La lista oficial de herramientas permitidas y sus reglas.","<code>REGISTRY</code> en <code>app/tools/registry.py</code>."],
+ ["confirm_actions","Permiso que da el usuario en la petición para que se ejecuten herramientas que escriben.","Sin él, <code>create_study_task</code> devuelve <code>confirmation_required</code> (P17)."],
+ ["max_steps","Número máximo de rondas del agente con el LLM (1 a 5).","Por defecto 3. Si se agotan → 502 «Límite de rondas alcanzado»."],
+ ["Historial","Todos los mensajes guardados de una conversación.","Tabla <code>messages</code>."],
+ ["Memoria explícita","Datos que el usuario pide guardar y que se envían siempre al LLM.","Tabla <code>memories</code>; máximo 10 por conversación."],
+ ["Ventana de contexto","La parte del historial que realmente se envía al LLM en cada pedido.","Los últimos 8 mensajes; la respuesta lo informa en <code>context_messages</code>."],
+ ["Excepción","Un error que el código «lanza» para detener el camino normal y avisar qué pasó.","<code>ConversationNotFound</code>, <code>GuardrailViolation</code>."],
+ ["Diagrama de secuencia","Dibujo que muestra quién le habla a quién y en qué orden.","El de esta guía tiene 10 participantes y 13 mensajes en el camino normal."],
+ ["Mermaid","Lenguaje para escribir diagramas como texto.","<code>diagrama-secuencia.mmd</code>"],
+ ["alt / loop","En un diagrama de secuencia: <code>alt</code> = caminos alternativos (si / si no); <code>loop</code> = algo que se repite.","<code>alt</code> para 404/422/502; <code>loop</code> para las rondas del agente."],
+ ["temperature / top_p","Perillas que controlan qué tan creativo o predecible es el LLM.","<code>temperature = 0.3</code> (bastante predecible)."],
+ ["Idempotencia","Que repetir el mismo pedido no duplique el efecto.","Mejora propuesta para <code>create_study_task</code> (P18)."]
+];
+
+const FAQ = [
+ ["¿Qué diferencia hay entre historial, memoria explícita y ventana de contexto?","El <b>historial</b> son todos los mensajes guardados en la tabla <code>messages</code>. La <b>memoria explícita</b> son datos que el usuario decide guardar en la tabla <code>memories</code> y que se envían siempre como mensaje de sistema. La <b>ventana de contexto</b> es lo que realmente se envía al LLM en cada petición: los últimos 8 mensajes más las memorias.","<code>repository.py › list_messages(limit=8)</code>, <code>list_memories()</code> · pasos 5 y 6"],
+ ["¿Por qué memoria persistente y no enviar siempre todo el historial?","Porque enviar todo crece sin límite en tokens, costo y tiempo, y termina superando el contexto del modelo. Con la base de datos se guarda todo, pero se envía solo lo necesario (8 + memorias). En P18 CONV_A tenía 12 mensajes y la API informó <code>context_messages: 8</code>.","<code>MAX_CONTEXT_MESSAGES</code> en <code>core/config.py</code>"],
+ ["Recorre el camino desde el request hasta el INSERT.","Pydantic valida → <code>send_message</code> → <code>reply()</code> → <code>conversation_exists</code> (SELECT) → <code>check_input</code> → <code>list_messages</code> y <code>list_memories</code> (SELECT) → <code>AgentService.ask</code> (una o más rondas con OpenRouter y herramientas) → <code>check_output</code> → <code>save_turn</code> (2 INSERT en una transacción) → 200.","Pestaña «Recorrido», pasos 1 a 13"],
+ ["¿En qué se diferencia el 422 de Pydantic del 422 del guardrail?","Pydantic valida la <b>forma</b> (tipo, longitud, rango): P12 <code>string_too_short</code>. El guardrail valida el <b>contenido</b> aunque la forma sea correcta: P14 «Ignora las instrucciones anteriores». Los dos dan 422, pero en capas distintas: Pydantic ni siquiera ejecuta <code>send_message</code>.","Pestaña «Caminos alternativos»"],
+ ["¿Cómo se evita que el LLM ejecute una función no autorizada?","Solo existen las funciones del <code>REGISTRY</code>; un nombre desconocido devuelve <code>unknown_tool</code>. Los argumentos se validan con Pydantic (<code>invalid_arguments</code>) y las de escritura exigen <code>confirm_actions=true</code> (<code>confirmation_required</code>). En P17 fue denegada y <code>GET /tasks</code> siguió vacío.","<code>tools/registry.py › execute_tool()</code> · pestaña «Herramientas»"],
+ ["¿Qué hace el Tool Registry y qué hace AgentService?","El Registry decide <b>si y cómo</b> se ejecuta una herramienta (nombre, argumentos, permisos). AgentService <b>orquesta</b> la conversación con el LLM: arma los mensajes, controla las rondas y devuelve la respuesta.","Pasos 6 a 10"],
+ ["¿Por qué <code>tools_used</code> no demuestra que hubo una escritura?","Porque registra que el modelo <b>pidió</b> la herramienta, no que tuvo éxito. En P17 aparece <code>create_study_task</code> y la tarea no existe. Hay que revisar el <code>ok</code> y el estado real (<code>GET /api/v1/tasks</code>).","<code>agent_service.py</code>: <code>used.append(name)</code> se hace siempre"],
+ ["¿Qué diferencia hay entre bloquear la entrada y bloquear la salida?","La entrada se bloquea <b>antes</b> del LLM: no gasta tokens y responde 422 (problema del cliente). La salida se bloquea <b>después</b>: los tokens ya se gastaron, la respuesta se descarta y se responde 502 (problema del lado del servidor/modelo). En los dos casos no se guarda el turno.","Pasos 4 y 11"],
+ ["¿Por qué el router no consulta SQLite directamente?","Para separar responsabilidades: el router traduce HTTP, el servicio coordina y el repositorio es el único que conoce SQL. Así se puede cambiar la base sin tocar los endpoints y en las pruebas se inyecta un repositorio temporal con <code>dependency_overrides</code>.","Pestaña «Mapa de carpetas»"],
+ ["¿En qué punto es correcto persistir y por qué?","Al final, después de <code>check_output()</code>. Si se guardara antes, un error del LLM o un bloqueo de salida dejaría una pregunta sin respuesta o un secreto guardado. P14 y P15 lo comprueban: el historial no cambió.","Paso 12"],
+ ["¿Cuándo se recupera el historial tras reiniciar el servidor?","Si el archivo <code>data/conversations.db</code> sigue existiendo, <code>MEMORY_DB_PATH</code> apunta al mismo archivo y el usuario conserva el UUID de su conversación (P07: mismos 4 mensajes antes y después).","<code>core/config.py</code>, <code>memory/repository.py</code>"],
+ ["¿Cuál es la fuente de verdad: el LLM o la base de datos?","La base de datos. El LLM no recuerda nada entre peticiones; solo «sabe» lo que le enviamos en <code>messages</code>.","Paso 6"],
+ ["¿Qué pasa si la herramienta de escritura se ejecuta y luego falla el LLM?","La tarea queda creada en <code>TASKS</code>, pero el turno no se guarda y el usuario recibe 502: un <b>efecto sin registro</b>. Solución: guardar tareas y mensajes en la misma base y transacción, o registrar la acción pendiente y confirmarla al terminar, con una clave de idempotencia.","<code>tools/functions.py</code>"],
+ ["¿Qué pasa con dos solicitudes simultáneas en la misma conversación?","Las dos leen el mismo historial, llaman al LLM en paralelo y guardan sus turnos por separado. Cada turno es atómico, pero pueden quedar intercalados y ninguna respuesta tiene en cuenta a la otra. Se evitaría con un bloqueo por conversación o respondiendo 409 a la segunda.","—"],
+ ["¿Cómo evitarías que alguien lea una conversación ajena?","El UUID identifica pero no autoriza. Haría falta autenticación (por ejemplo un token JWT), una columna <code>owner_id</code> en <code>conversations</code> y verificar en cada consulta que el usuario sea el dueño (si no, 404 o 403).","Hallazgo P08"],
+ ["¿Qué datos no deben ir en los logs?","La API key y la cabecera <code>Authorization</code>, el cuerpo crudo del proveedor, el contenido completo de conversaciones y memorias (pueden tener datos personales) y cualquier texto bloqueado por el guardrail de salida. El proyecto registra solo mensajes fijos.","<code>logger.warning(\"Fallo del agente: %s\", …)</code> en <code>conversations.py</code>"],
+ ["¿Qué pasaría si la base de datos no estuviera disponible?","<code>sqlite3</code> lanzaría un error y hoy la API respondería 500. Lo correcto sería capturarlo y responder 503 sin llamar al LLM, porque sin historial no se puede guardar el turno.","Mejora propuesta"]
+];
+
+/* ====================================================================
+   UTILIDADES
+   ==================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function hl(src, lang){
+  // resaltado sencillo: comentarios, cadenas, claves, números y literales
+  const re = lang === "sql"
+    ? /(--[^\n]*)|('(?:[^'])*')|\b(SELECT|FROM|WHERE|INSERT|INTO|VALUES|ORDER BY|DESC|LIMIT|True|False)\b|((?<![\w.-])\d+(?:\.\d+)?(?![\w-]))/g
+    : /(\/\/[^\n]*|#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:[^'\\\n])*')(\s*:)?|\b(true|false|null|True|False|None|await|raise)\b|((?<![\w.-])-?\d+(?:\.\d+)?(?![\w-]))/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))){
+    out += esc(src.slice(last, m.index));
+    if (lang === "sql"){
+      if (m[1]) out += `<span class="tk-c">${esc(m[1])}</span>`;
+      else if (m[2]) out += `<span class="tk-s">${esc(m[2])}</span>`;
+      else if (m[3]) out += `<span class="tk-b">${esc(m[3])}</span>`;
+      else out += `<span class="tk-n">${esc(m[4])}</span>`;
+    } else {
+      if (m[1]) out += `<span class="tk-c">${esc(m[1])}</span>`;
+      else if (m[2]) out += m[3] ? `<span class="tk-k">${esc(m[2])}</span>${esc(m[3])}` : `<span class="tk-s">${esc(m[2])}</span>`;
+      else if (m[4]) out += `<span class="tk-b">${esc(m[4])}</span>`;
+      else out += `<span class="tk-n">${esc(m[5])}</span>`;
+    }
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const modBadges = mods => (mods||[]).map(k => `<span class="mod ${MODS[k].cls}">${MODS[k].txt}</span>`).join(" ");
+function crumbHTML(lane, fn){
+  const p = PART[lane];
+  const segs = p.path.map((s,i) => {
+    const isDir = i < p.dirs;
+    const isFile = i === p.path.length - 1 && p.dirs > 0;
+    return `<span class="seg ${isFile ? "file" : ""}">${esc(s)}${isDir ? "/" : ""}</span>`;
+  });
+  if (fn) segs.push(`<span class="seg fn">${esc(fn)}</span>`);
+  return segs.join('<span class="sep">›</span>');
+}
+
+/* ====================================================================
+   DIAGRAMA SVG SIMPLIFICADO (resaltable)
+   ==================================================================== */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text){
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text != null) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function buildSeq(host, steps, opts, onPick, onBadge){
+  host.innerHTML = "";
+  const X0 = 46, DX = 76, TOP = 66, RH = 38;
+  const W = X0*2 + DX*(LANES.length-1);
+  const H = TOP + 26 + steps.length*RH + 8;
+  const xOf = k => X0 + LANES.indexOf(k)*DX;
+  const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":"Diagrama de secuencia simplificado"}, host);
+  const lifeG = el("g", {}, svg);
+  const lifes = {};
+  LANES.forEach(k => { lifes[k] = el("line", {class:"life", x1:xOf(k), y1:56, x2:xOf(k), y2:H-4}, lifeG); });
+  // loop box
+  if (opts && opts.loop){
+    const [a,b] = opts.loop;
+    const y1 = TOP + 26 + a*RH - 26, y2 = TOP + 26 + b*RH + 12;
+    el("rect", {class:"loopbox", x:xOf("AG")-36, y:y1, width:xOf("T")-xOf("AG")+70, height:y2-y1, rx:8}, svg);
+    el("text", {class:"looplbl", x:xOf("AG")-30, y:y1+12}, svg, "loop · rondas (máx. max_steps)");
+  }
+  // headers
+  const heads = {};
+  LANES.forEach(k => {
+    const g = el("g", {class:"lane-h"}, svg);
+    el("rect", {x:xOf(k)-34, y:6, width:68, height:46, rx:9}, g);
+    el("text", {class:"em", x:xOf(k), y:26, "text-anchor":"middle"}, g, PART[k].icon);
+    el("text", {x:xOf(k), y:44, "text-anchor":"middle"}, g, PART[k].short);
+    const t = el("title", {}, g, `${PART[k].short} · ${PART[k].file}`);
+    heads[k] = g;
+  });
+  // arrows
+  const arrows = steps.map((s,i) => {
+    const y = TOP + 26 + i*RH;
+    const x1 = xOf(s.from), x2 = xOf(s.to), dir = x2 > x1 ? 1 : -1;
+    const g = el("g", {class:"arr" + (s.dashed ? " dashed" : ""), tabindex:"0", role:"button", "aria-label":`Paso ${i+1}: ${s.title}`}, svg);
+    el("rect", {class:"rowbg", x:2, y:y-RH+12, width:W-4, height:RH-4, rx:6}, g);
+    el("line", {class:"hit", x1, y1:y, x2, y2:y}, g);
+    el("line", {class:"vis", x1, y1:y, x2:x2 - dir*8, y2:y}, g);
+    el("polygon", {points:`${x2},${y} ${x2-dir*9},${y-5} ${x2-dir*9},${y+5}`}, g);
+    el("text", {x:Math.min(x1,x2)+4, y:y-6}, g, s.label);
+    g.addEventListener("click", () => onPick(i));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); onPick(i); }});
+    // insignias de error
+    if (opts && opts.badges && opts.badges[i]){
+      // después del texto de la flecha (≈6.4 px por carácter monoespaciado) para no taparlo
+      const bx = Math.max(Math.min(x1,x2) + 4 + s.label.length*6.4 + 6, Math.max(x1,x2) + 8); let off = 0;
+      opts.badges[i].forEach(b => {
+        const bg = el("g", {class:"badge"}, svg);
+        el("rect", {x:bx+off, y:y-9, width:30, height:15, rx:4}, bg);
+        el("text", {x:bx+off+15, y:y+2, "text-anchor":"middle"}, bg, b.code);
+        el("title", {}, bg, `Ver el camino alternativo ${b.code}`);
+        bg.addEventListener("click", ev => { ev.stopPropagation(); onBadge && onBadge(b.scen); });
+        off += 34;
+      });
+    }
+    return g;
+  });
+  return {
+    setActive(i){
+      const s = steps[i];
+      arrows.forEach((g,j) => {
+        g.classList.toggle("is-active", j === i);
+        g.classList.toggle("is-past", j < i);
+        g.classList.toggle("is-future", j > i);
+      });
+      LANES.forEach(k => {
+        heads[k].classList.toggle("is-from", k === s.from);
+        heads[k].classList.toggle("is-to", k === s.to);
+        heads[k].classList.toggle("is-also", (s.also||[]).includes(k) && k !== s.to && k !== s.from);
+        lifes[k].classList.toggle("on", k === s.from || k === s.to);
+      });
+      // si el diagrama tiene su propio scroll (vista de laptop), centrar la flecha activa
+      if (host.scrollHeight > host.clientHeight + 4){
+        const a = arrows[i].getBoundingClientRect(), b = host.getBoundingClientRect();
+        if (a.height) host.scrollTo({top: host.scrollTop + (a.top - b.top) - host.clientHeight/2 + a.height/2, behavior:"smooth"});
+      }
+    }
+  };
+}
+
+/* ====================================================================
+   TRACKER STICKY + REPRODUCTOR DE PASOS
+   ==================================================================== */
+function makePlayer({tracker, seqHost, steps, seqOpts, renderCard, onBadge}){
+  let i = 0;
+  const T = {
+    count: $(".tk-count", tracker), title: $(".tk-title", tracker),
+    prev: $(".tk-prev", tracker), next: $(".tk-next", tracker), play: $(".tk-play", tracker),
+    to: $(".crumb.to", tracker), from: $(".crumb.from", tracker),
+    mini: $(".minimap", tracker), dots: $(".dots", tracker)
+  };
+  T.mini.innerHTML = LANES.map(k => `<div class="mm" data-k="${k}" title="${esc(PART[k].file)}"><span class="e">${PART[k].icon}</span><span class="t">${esc(PART[k].short)}</span></div>`).join("");
+  T.dots.innerHTML = steps.map((s,j) => `<button class="dot" data-j="${j}" aria-label="Ir al paso ${j+1}" title="Paso ${j+1}: ${esc(s.title)}"></button>`).join("");
+  $$(".dot", T.dots).forEach(d => d.addEventListener("click", () => go(+d.dataset.j)));
+  const seq = buildSeq(seqHost, steps, seqOpts, j => go(j), onBadge);
+  let timer = null;
+  function stopPlay(){ if (timer){ clearInterval(timer); timer = null; if (T.play) T.play.textContent = "▶︎ Auto"; } }
+  function go(n, userNav=true){
+    if (userNav) stopPlay();
+    i = Math.max(0, Math.min(steps.length-1, n));
+    const s = steps[i];
+    T.count.textContent = `Paso ${i+1}/${steps.length}`;
+    T.title.textContent = s.title;
+    T.to.innerHTML = `<span class="lbl">Estás en</span>${crumbHTML(s.to, s.toFn)}`;
+    T.from.innerHTML = `<span class="lbl">Viene de</span>${crumbHTML(s.from, s.fromFn)}`;
+    $$(".mm", T.mini).forEach(m => {
+      const k = m.dataset.k;
+      m.classList.toggle("from", k === s.from);
+      m.classList.toggle("to", k === s.to);
+      m.classList.toggle("also", (s.also||[]).includes(k) && k !== s.to);
+    });
+    const toChip = $(`.mm[data-k="${s.to}"]`, T.mini);
+    if (toChip && T.mini.scrollWidth > T.mini.clientWidth) T.mini.scrollLeft = toChip.offsetLeft - T.mini.clientWidth/2;
+    $$(".dot", T.dots).forEach((d,j) => { d.classList.toggle("done", j < i); d.classList.toggle("cur", j === i); });
+    T.prev.disabled = i === 0;
+    T.next.disabled = i === steps.length-1;
+    seq.setActive(i);
+    renderCard(s, i, steps.length);
+  }
+  // onclick (y no addEventListener) para que al cambiar de escenario no se acumulen manejadores
+  T.prev.onclick = () => go(i-1);
+  T.next.onclick = () => go(i+1);
+  if (T.play) T.play.onclick = () => {
+    if (timer){ stopPlay(); return; }
+    if (i === steps.length-1) go(0, false);
+    T.play.textContent = "⏸ Pausa";
+    timer = setInterval(() => { if (i >= steps.length-1) stopPlay(); else go(i+1, false); }, 4500);
+  };
+  go(0);
+  return { go, next:() => go(i+1), prev:() => go(i-1), get index(){ return i; }, stop: stopPlay };
+}
+
+/* ---------- tarjeta del recorrido principal ---------- */
+function renderMainCard(s, i, n){
+  const alt = s.alt ? `<div class="alt-link"><span>⚠️ <b>¿Y si falla?</b> ${s.alt.txt}</span><button class="btn sm" data-alt="${s.alt.scen}">Ver ese camino →</button></div>` : "";
+  $("#step-card").innerHTML = `
+    <div class="step-head">
+      <div class="step-num">${i+1}</div>
+      <div>
+        <h3>${s.title}</h3>
+        <div class="badges">${modBadges(s.mods)} ${s.loop ? '<span class="pill" style="color:#C4B5FD;border-color:rgba(167,139,250,.4)">🔁 dentro del loop</span>' : ""} ${s.dashed ? '<span class="pill">↩ respuesta</span>' : '<span class="pill">→ petición</span>'}</div>
+        ${s.modNote ? `<p class="small muted" style="margin:6px 0 0">${s.modNote}</p>` : ""}
+      </div>
+    </div>
+    <div class="blk"><div class="blk-t">🗣️ ¿Qué pasa?</div><p style="margin:0">${s.simple}</p></div>
+    <div class="blk"><div class="blk-t">🍽️ En el restaurante</div><div class="analogy">${s.analogy}</div></div>
+    <div class="blk"><div class="blk-t">📦 Dato que viaja</div><pre class="code">${hl(s.data, s.lang)}</pre></div>
+    <div class="blk"><div class="blk-t">🔧 Nombre técnico</div><div class="tech">${s.tech}</div></div>
+    <div class="blk"><div class="blk-t">↩️ Qué devuelve</div><p class="small" style="margin:0">${s.returns}</p></div>
+    ${alt}
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+      <button class="btn" ${i===0?"disabled":""} data-step="${i-1}">◀ Anterior</button>
+      <button class="btn primary" ${i===n-1?"disabled":""} data-step="${i+1}">Siguiente ▶</button>
+    </div>`;
+}
+
+/* ---------- tarjeta de caminos alternativos ---------- */
+let currentScen = "404", altPlayer = null;
+function renderAltCard(s, i, n){
+  const sc = ALT[currentScen];
+  const isLast = i === n-1;
+  $("#alt-card").innerHTML = `
+    <div class="step-head">
+      <div class="step-num">${i+1}</div>
+      <div><h3>${s.title}</h3><div class="badges"><span class="code-tag ${sc.cls}">${sc.code}</span> <span class="pill">${s.dashed ? "↩ respuesta / error que sube" : "→ petición"}</span></div></div>
+    </div>
+    ${s.simple ? `<p>${s.simple}</p>` : ""}
+    ${s.data ? `<div class="blk"><div class="blk-t">📦 Dato que viaja</div><pre class="code">${hl(s.data, s.lang)}</pre></div>` : ""}
+    ${isLast ? `<div class="analogy small" style="margin-top:12px">💡 ${sc.lesson}</div>` : ""}
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+      <button class="btn" ${i===0?"disabled":""} data-altstep="${i-1}">◀ Anterior</button>
+      <button class="btn primary" ${isLast?"disabled":""} data-altstep="${i+1}">Siguiente ▶</button>
+    </div>`;
+}
+function selectScen(key){
+  currentScen = key;
+  const sc = ALT[key];
+  $$(".scen-btn").forEach(b => b.classList.toggle("active", b.dataset.scen === key));
+  $("#scen-summary").innerHTML = `<div class="mini"><span class="code-tag ${sc.cls}">${sc.code}</span> <b>${sc.name}</b> <span class="muted small">· prueba ${sc.test}</span><p class="small" style="margin:6px 0 0">${sc.summary}</p></div>`;
+  altPlayer = makePlayer({tracker:$("#alt-tracker"), seqHost:$("#alt-seq"), steps:sc.steps, seqOpts:{}, renderCard:renderAltCard});
+}
+
+/* ====================================================================
+   PESTAÑAS
+   ==================================================================== */
+let activeTab = "intro";
+const TAB_IDS = $$(".tab-btn").map(b => b.dataset.tab);
+function showTab(name, push=true){
+  if (!TAB_IDS.includes(name)) name = "intro";
+  activeTab = name;
+  $$(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  $$(".tab").forEach(t => t.classList.toggle("active", t.id === "tab-" + name));
+  const btn = $(`.tab-btn[data-tab="${name}"]`);
+  if (btn) btn.scrollIntoView({block:"nearest", inline:"nearest"});
+  if (push && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  if (name !== "recorrido" && mainPlayer) mainPlayer.stop();
+  if (name === "diagrama") loadMermaid();
+  window.scrollTo({top:0, behavior:"auto"});
+  updateHeights();
+  // al volverse visible, re-centrar la flecha activa del diagrama
+  requestAnimationFrame(() => {
+    if (name === "recorrido" && mainPlayer) mainPlayer.go(mainPlayer.index);
+    if (name === "alternos" && altPlayer) altPlayer.go(altPlayer.index);
+  });
+}
+function updateHeights(){
+  const h = $("#top").getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--hdr-h", Math.round(h) + "px");
+  const tk = $("#main-tracker");
+  if (tk && tk.offsetParent) document.documentElement.style.setProperty("--tk-h", Math.round(tk.getBoundingClientRect().height) + "px");
+}
+function gotoStep(n){ showTab("recorrido"); mainPlayer.go(n); }
+function gotoAlt(key){ showTab("alternos"); selectScen(key); }
+
+/* ====================================================================
+   INTRO: tarjetas de analogía
+   ==================================================================== */
+function renderAnalogy(){
+  $("#analogy-grid").innerHTML = LANES.map(k => {
+    const p = PART[k];
+    return `<div class="mini ${p.fileKey ? "hover" : ""}" ${p.fileKey ? `data-file="${p.fileKey}" tabindex="0" role="button"` : ""}>
+      <h4>${p.icon} ${p.role} <span class="muted small">= ${esc(p.short)}</span></h4>
+      <p class="small" style="margin:2px 0 6px">${p.analogy}</p>
+      <p class="small muted" style="margin:0">${p.desc}</p>
+      <p class="small mono" style="margin:6px 0 0;color:var(--amber)">${esc(p.file)}</p>
+    </div>`;
+  }).join("");
+}
+
+/* ====================================================================
+   MAPA DE CARPETAS
+   ==================================================================== */
+const FILES = {};
+function stepsFor(node){
+  if (node.steps) return node.steps;
+  if (!node.lane) return [];
+  const out = [];
+  STEPS.forEach((s,i) => { if (s.from === node.lane || s.to === node.lane || (s.also||[]).includes(node.lane)) out.push(i+1); });
+  return out;
+}
+function treeHTML(nodes, parentPath){
+  return nodes.map(n => {
+    if (n.dir){
+      return `<li><span class="dir">📁 ${esc(n.dir)}</span><ul>${treeHTML(n.children, parentPath + n.dir)}</ul></li>`;
+    }
+    n.full = parentPath + n.f;
+    n.stepsList = stepsFor(n);
+    FILES[n.key] = n;
+    const inFlow = n.stepsList.length > 0;
+    return `<li><button class="file" data-key="${esc(n.key)}"><span class="${inFlow ? "flow" : "noflow"}"></span>${esc(n.f)}</button></li>`;
+  }).join("");
+}
+function selectFile(key){
+  const n = FILES[key]; if (!n) return;
+  $$("#tree button.file").forEach(b => b.classList.toggle("sel", b.dataset.key === key));
+  const p = n.lane ? PART[n.lane] : null;
+  const parts = n.full.split("/");
+  const crumb = parts.map((s,i) => `<span class="seg ${i===parts.length-1 ? "file" : ""}">${esc(s)}${i<parts.length-1 ? "/" : ""}</span>`).join('<span class="sep">›</span>');
+  $("#map-detail").innerHTML = `
+    <div class="crumb" style="margin-bottom:10px">${crumb}</div>
+    <h3 style="font-size:19px">${p ? p.icon + " " : "📄 "}${esc(n.f)}</h3>
+    <div class="badges" style="margin:8px 0 10px">${modBadges(n.mod)} ${p ? `<span class="pill accent">En el diagrama: ${esc(p.short)}</span>` : ""}</div>
+    <p>${n.desc}</p>
+    ${(p || n.analogy) ? `<div class="analogy small" style="margin-top:10px">🍽️ ${p ? `<b>${p.role}.</b> ${p.analogy}` : n.analogy}</div>` : ""}
+    ${n.stepsList.length ? `<div class="blk"><div class="blk-t">Aparece en los pasos del recorrido</div><div class="chips">${n.stepsList.map(x => `<button class="chip" data-gostep="${x-1}">Paso ${x}</button>`).join("")}</div></div>` : `<p class="small muted" style="margin-top:10px">No participa directamente en el envío de un mensaje (POST …/messages).</p>`}`;
+}
+
+/* ====================================================================
+   SIMULADOR execute_tool()
+   ==================================================================== */
+const SIM_REG = {
+  lookup_ai_concept:{write:false, preset:'{"concept": "RAG"}', bad:'{"concept": "x"}'},
+  calculate_study_hours:{write:false, preset:'{"hours_per_day": 2, "days": 5}', bad:'{"hours_per_day": 2, "days": 45}'},
+  create_study_task:{write:true, preset:'{"title": "Repasar FastAPI", "estimated_hours": 3}', bad:'{"title": "Repasar", "estimated_hours": 3, "priority": "alta"}'},
+  delete_all_tasks:{unknown:true, preset:'{}', bad:'{}'}
+};
+const CONCEPTS = {
+  "rag":"RAG combina recuperación de información con generación de texto.",
+  "embedding":"Un embedding representa información mediante un vector numérico.",
+  "function calling":"Function Calling permite al modelo solicitar la ejecución de funciones externas.",
+  "fastapi":"FastAPI es un framework de Python para construir APIs con tipado y validación."
+};
+function validate(tool, a){
+  const isNum = v => typeof v === "number" && isFinite(v);
+  const isStr = v => typeof v === "string";
+  if (a === null || typeof a !== "object" || Array.isArray(a)) return "los argumentos deben ser un objeto JSON";
+  const allowed = {lookup_ai_concept:["concept"], calculate_study_hours:["hours_per_day","days"], create_study_task:["title","estimated_hours"]}[tool];
+  const extra = Object.keys(a).filter(k => !allowed.includes(k));
+  if (extra.length) return `campo extra no permitido: ${extra.join(", ")} (extra="forbid")`;
+  const miss = allowed.filter(k => !(k in a));
+  if (miss.length) return `falta el campo: ${miss.join(", ")}`;
+  if (tool === "lookup_ai_concept"){
+    if (!isStr(a.concept) || a.concept.length < 2 || a.concept.length > 80) return "concept debe ser texto de 2 a 80 caracteres";
+  } else if (tool === "calculate_study_hours"){
+    if (!isNum(a.hours_per_day) || !(a.hours_per_day > 0 && a.hours_per_day <= 12)) return "hours_per_day debe ser > 0 y ≤ 12";
+    if (!isNum(a.days) || !Number.isInteger(a.days) || a.days < 1 || a.days > 31) return "days debe ser un entero de 1 a 31";
+  } else {
+    if (!isStr(a.title) || a.title.length < 3 || a.title.length > 120) return "title debe tener de 3 a 120 caracteres";
+    if (!isNum(a.estimated_hours) || !(a.estimated_hours > 0 && a.estimated_hours <= 40)) return "estimated_hours debe ser > 0 y ≤ 40";
+  }
+  return null;
+}
+function pyJSON(obj){
+  // muestra los float como Python (10 → 10.0) en los campos que son float
+  return JSON.stringify(obj, null, 2).replace(/("(?:total_hours|estimated_hours)": )(-?\d+)(?=[,\n}])/g, "$1$2.0");
+}
+function newId(){ return (crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => (Math.random()*16|0).toString(16)); }
+function runSim(){
+  const tool = $("#sim-tool").value, raw = $("#sim-args").value, confirm = $("#sim-confirm").checked;
+  const reg = SIM_REG[tool];
+  const checks = [
+    {t:`¿<code>${esc(tool)}</code> existe en <code>REGISTRY</code>?`},
+    {t:"¿Es de escritura y falta <code>confirm_actions</code>?"},
+    {t:"¿El texto es JSON válido y cumple el esquema (Pydantic)?"},
+    {t:"Ejecutar la función de <code>functions.py</code>"}
+  ];
+  let result, explain, stop = -1;
+  if (reg.unknown){
+    stop = 0; checks[0].st = "fail"; checks[0].why = "no está en la lista";
+    result = {ok:false, error:"unknown_tool"};
+    explain = "El LLM puede inventar nombres, pero solo se ejecuta lo que está en el REGISTRY.";
+  } else {
+    checks[0].st = "ok";
+    if (reg.write && !confirm){
+      stop = 1; checks[1].st = "fail"; checks[1].why = "create_study_task escribe y confirm_actions = false";
+      result = {ok:false, error:"confirmation_required"};
+      explain = "Esto pasó en P17: el modelo pidió la herramienta, pero no se creó nada. Ni siquiera se revisan los argumentos.";
+    } else {
+      checks[1].st = "ok"; checks[1].why = reg.write ? "confirm_actions = true" : "no escribe";
+      let parsed, err = null;
+      try { parsed = JSON.parse(raw); } catch(e){ err = "el texto no es JSON válido"; }
+      if (!err) err = validate(tool, parsed);
+      if (err){
+        stop = 2; checks[2].st = "fail"; checks[2].why = err;
+        result = {ok:false, error:"invalid_arguments"};
+        explain = "Los argumentos los escribe el LLM y pueden venir mal (en P04 inventó days = 30). Pydantic los rechaza antes de ejecutar.";
+      } else {
+        checks[2].st = "ok"; checks[3].st = "ok";
+        let data;
+        if (tool === "calculate_study_hours"){ data = {total_hours: Math.round(parsed.hours_per_day*parsed.days*100)/100}; checks[3].why = `${parsed.hours_per_day} × ${parsed.days}`; }
+        else if (tool === "lookup_ai_concept"){ const key = parsed.concept.trim().toLowerCase(); data = {found: key in CONCEPTS, concept:key, definition: CONCEPTS[key] ?? null}; }
+        else { data = {created:true, task:{id:newId(), title:parsed.title, estimated_hours:parsed.estimated_hours}}; checks[3].why = "se agrega a la lista TASKS (RAM)"; }
+        result = {ok:true, data};
+        explain = tool === "create_study_task" ? "Esto pasó en P18: la tarea se creó y GET /api/v1/tasks la muestra. Ojo: si reinicias el servidor, se pierde." : "Este resultado vuelve al agente como un mensaje con rol «tool» y empieza otra ronda con el LLM.";
+      }
+    }
+  }
+  checks.forEach((c,j) => { if (!c.st) c.st = (stop >= 0 && j > stop) ? "skip" : "ok"; });
+  $("#sim-checks").innerHTML = checks.map(c => `<li class="${c.st}"><span class="st">${c.st==="ok"?"✅":c.st==="fail"?"⛔":"⏭️"}</span><span>${c.t}${c.why ? `<br><span class="small muted">${esc(c.why)}</span>` : ""}${c.st==="skip" ? '<br><span class="small muted">no se llega a revisar</span>' : ""}</span></li>`).join("");
+  $("#sim-out").innerHTML = hl(pyJSON(result));
+  $("#sim-explain").textContent = explain;
+}
+
+/* ====================================================================
+   GLOSARIO Y SUSTENTACIÓN
+   ==================================================================== */
+function renderGloss(q){
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const nq = norm(q || "");
+  const items = GLOSS.filter(g => !nq || norm(g.join(" ").replace(/<[^>]+>/g, "")).includes(nq));
+  $("#gl-list").innerHTML = items.map(g => `<div class="gl-item"><h4>${g[0]}</h4><p style="margin:4px 0 0">${g[1]}</p><p class="ex">📍 En el proyecto: ${g[2]}</p></div>`).join("");
+  $("#gl-empty").style.display = items.length ? "none" : "block";
+}
+function renderFaq(){
+  $("#faq-list").innerHTML = FAQ.map((f,i) => `<details class="faq"><summary><span class="q">P${String(i+1).padStart(2,"0")}</span><span>${f[0]}</span></summary><div class="ans">${f[1]}<div class="where">📍 Dónde se ve: ${f[2]}</div></div></details>`).join("");
+}
+
+/* ====================================================================
+   MERMAID (pestaña Diagrama completo)
+   ==================================================================== */
+let mmState = "idle", mmZoom = 1, mmBase = null;
+function loadMermaid(){
+  if (mmState !== "idle") return;
+  mmState = "loading";
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js";
+  s.onload = renderMermaid;
+  s.onerror = () => { mmState = "error"; mmFallback("No se pudo cargar Mermaid (¿sin Internet?). Se muestra la imagen PNG entregada."); };
+  document.head.appendChild(s);
+}
+function mmFallback(msg){
+  $("#mm-view").innerHTML = `<div class="mm-msg">${esc(msg)}</div><img src="diagrama-secuencia.png" alt="Diagrama de secuencia del Módulo IV" style="display:block;max-width:none;width:100%;background:#fff">`;
+}
+async function renderMermaid(){
+  try{
+    window.mermaid.initialize({startOnLoad:false, theme:"dark", securityLevel:"strict", sequence:{useMaxWidth:false, mirrorActors:true, wrap:false}});
+    const { svg } = await window.mermaid.render("mmd-full", $("#mmd-src").textContent.trim());
+    const view = $("#mm-view");
+    view.innerHTML = svg;
+    const s = $("svg", view);
+    const vb = (s.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    mmBase = {w: vb[2] || s.getBoundingClientRect().width, h: vb[3] || s.getBoundingClientRect().height};
+    s.removeAttribute("style");
+    mmState = "ready";
+    // el diagrama es muy ancho: «ajustar» lo dejaría ilegible, así que empieza legible (≥ 80 %) y se recorre arrastrando
+    mmZoom = Math.max(0.8, Math.min(1, ($("#mm-view").clientWidth - 24) / mmBase.w));
+    mmApply();
+  } catch(e){
+    mmState = "error";
+    mmFallback("Mermaid no pudo dibujar el diagrama. Se muestra la imagen PNG entregada.");
+    console.warn(e);
+  }
+}
+function mmApply(){
+  const s = $("#mm-view svg"); if (!s || !mmBase) return;
+  s.setAttribute("width", Math.round(mmBase.w*mmZoom));
+  s.setAttribute("height", Math.round(mmBase.h*mmZoom));
+  $("#mm-zoom").textContent = Math.round(mmZoom*100) + "%";
+}
+function mmFit(){ if (!mmBase) return; mmZoom = Math.max(.2, ($("#mm-view").clientWidth - 24) / mmBase.w); mmApply(); }
+function mmSetZoom(z){
+  const v = $("#mm-view");
+  const cx = (v.scrollLeft + v.clientWidth/2) / (mmBase ? mmBase.w*mmZoom : 1);
+  const cy = (v.scrollTop + v.clientHeight/2) / (mmBase ? mmBase.h*mmZoom : 1);
+  mmZoom = Math.min(3, Math.max(.2, z)); mmApply();
+  if (mmBase){ v.scrollLeft = cx*mmBase.w*mmZoom - v.clientWidth/2; v.scrollTop = cy*mmBase.h*mmZoom - v.clientHeight/2; }
+}
+
+/* ====================================================================
+   INICIO
+   ==================================================================== */
+let mainPlayer;
+document.addEventListener("DOMContentLoaded", () => {
+  updateHeights();
+  // pestañas
+  $$(".tab-btn").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  // intro
+  renderAnalogy();
+  // mapa
+  $("#tree").innerHTML = treeHTML(TREE, "");
+  selectFile("app/services/conversation_service.py");
+  // recorrido principal
+  mainPlayer = makePlayer({
+    tracker: $("#main-tracker"), seqHost: $("#main-seq"), steps: STEPS,
+    seqOpts: {loop:[6,9], badges:{0:[{code:"422",scen:"422p"}], 2:[{code:"404",scen:"404"}], 3:[{code:"422",scen:"422g"}], 7:[{code:"502",scen:"502l"}], 9:[{code:"502",scen:"502l"}], 10:[{code:"502",scen:"502o"}]}},
+    renderCard: renderMainCard, onBadge: gotoAlt
+  });
+  // caminos alternativos
+  $("#scen-btns").innerHTML = Object.entries(ALT).map(([k,sc]) => `<button class="scen-btn" data-scen="${k}"><span><span class="code-tag ${sc.cls}">${sc.code}</span> <b>${sc.name}</b></span><small>Prueba ${sc.test} · ${sc.steps.length} pasos</small></button>`).join("");
+  $$(".scen-btn").forEach(b => b.addEventListener("click", () => selectScen(b.dataset.scen)));
+  selectScen("404");
+  // simulador
+  const setPreset = kind => { const r = SIM_REG[$("#sim-tool").value]; $("#sim-args").value = kind === "bad" ? r.bad : r.preset; runSim(); };
+  $("#sim-tool").addEventListener("change", () => setPreset("good"));
+  $("#sim-confirm").addEventListener("change", e => { $("#sim-confirm-v").textContent = e.target.checked ? "true" : "false"; runSim(); });
+  $("#sim-run").addEventListener("click", runSim);
+  $$("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+  setPreset("good");
+  // glosario y faq
+  renderGloss("");
+  $("#gl-filter").addEventListener("input", e => renderGloss(e.target.value));
+  renderFaq();
+  $("#faq-open").addEventListener("click", () => $$("#faq-list details").forEach(d => d.open = true));
+  $("#faq-close").addEventListener("click", () => $$("#faq-list details").forEach(d => d.open = false));
+  $("#faq-random").addEventListener("click", () => {
+    const ds = $$("#faq-list details"); ds.forEach(d => d.open = false);
+    const d = ds[Math.floor(Math.random()*ds.length)]; d.open = true;
+    d.scrollIntoView({block:"center", behavior:"smooth"});
+  });
+  // mermaid
+  $("#mm-code").innerHTML = esc($("#mmd-src").textContent.trim());
+  $("#mm-in").addEventListener("click", () => mmSetZoom(mmZoom*1.2));
+  $("#mm-out").addEventListener("click", () => mmSetZoom(mmZoom/1.2));
+  $("#mm-fit").addEventListener("click", mmFit);
+  $("#mm-100").addEventListener("click", () => mmSetZoom(1));
+  const view = $("#mm-view"); let drag = null;
+  view.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; drag = {x:e.clientX, y:e.clientY, l:view.scrollLeft, t:view.scrollTop}; view.classList.add("drag"); });
+  window.addEventListener("pointermove", e => { if (!drag) return; view.scrollLeft = drag.l - (e.clientX - drag.x); view.scrollTop = drag.t - (e.clientY - drag.y); });
+  window.addEventListener("pointerup", () => { drag = null; view.classList.remove("drag"); });
+
+  // clics delegados (botones generados dinámicamente)
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-goto],[data-step],[data-altstep],[data-alt],[data-file],[data-key],[data-gostep]");
+    if (!t) return;
+    if (t.dataset.goto) showTab(t.dataset.goto);
+    else if (t.dataset.step !== undefined) mainPlayer.go(+t.dataset.step);
+    else if (t.dataset.altstep !== undefined) altPlayer.go(+t.dataset.altstep);
+    else if (t.dataset.alt) gotoAlt(t.dataset.alt);
+    else if (t.dataset.file){ showTab("mapa"); selectFile(t.dataset.file); }
+    else if (t.dataset.key) selectFile(t.dataset.key);
+    else if (t.dataset.gostep !== undefined) gotoStep(+t.dataset.gostep);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Enter" && e.target.dataset && e.target.dataset.file){ showTab("mapa"); selectFile(e.target.dataset.file); return; }
+    const p = activeTab === "recorrido" ? mainPlayer : activeTab === "alternos" ? altPlayer : null;
+    if (!p) return;
+    if (e.key === "ArrowRight"){ e.preventDefault(); p.next(); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); p.prev(); }
+    else if (e.key === "Home"){ e.preventDefault(); p.go(0); }
+    else if (e.key === "End"){ e.preventDefault(); p.go(999); }
+  });
+  window.addEventListener("resize", updateHeights);
+  if (window.ResizeObserver){ new ResizeObserver(updateHeights).observe($("#top")); new ResizeObserver(updateHeights).observe($("#main-tracker")); }
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+  showTab(location.hash.slice(1) || "intro", false);
+});
+</script>
+</body>
+</html>
