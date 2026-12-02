@@ -13,16 +13,19 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["chat"])
 
 
-def get_assistant_service() -> AssistantService:
+def build_provider() -> OpenRouterProvider:
     settings = get_settings()
-    provider = OpenRouterProvider(
+    return OpenRouterProvider(
         api_key=settings.openrouter_api_key,
         model=settings.openrouter_model,
         base_url=settings.openrouter_base_url,
         timeout=settings.openrouter_timeout,
         disable_reasoning=settings.openrouter_disable_reasoning,
     )
-    return AssistantService(provider)
+
+
+def get_assistant_service() -> AssistantService:
+    return AssistantService(build_provider())
 
 
 @router.post("/chat", response_model=ChatResponse)

@@ -1,4 +1,6 @@
 """Experimento 5: fallos del proveedor simulados con httpx.MockTransport (sin consumo externo)."""
+import json
+
 import httpx
 import pytest
 
@@ -103,3 +105,42 @@ async def test_missing_api_key_raises_without_calling_network():
     provider.api_key = ""
     with pytest.raises(LLMProviderError, match="OPENROUTER_API_KEY"):
         await provider.generate(MESSAGES)
+
+
+@pytest.mark.asyncio
+async def test_complete_with_tools_sends_tools_and_returns_tool_calls():
+    seen = {}
+    calls = [{"id": "c1", "function": {"name": "x", "arguments": "{}"}}]
+
+    def handler(request):
+        seen["json"] = json.loads(request.read())
+        return httpx.Response(
+            200,
+            json={
+                "model": "served/model",
+                "choices": [
+                    {"finish_reason": "tool_calls", "message": {"content": None, "tool_calls": calls}}
+                ],
+            },
+        )
+
+    tools = [{"type": "function", "function": {"name": "x", "parameters": {}}}]
+    completion = await make_provider(handler).complete_with_tools(MESSAGES, tools)
+
+    assert seen["json"]["tools"] == tools
+    assert seen["json"]["tool_choice"] == "auto"
+    assert completion.message["tool_calls"] == calls
+    assert completion.model == "served/model"
+    assert completion.finish_reason == "tool_calls"
+
+
+@pytest.mark.asyncio
+async def test_generate_does_not_send_tools():
+    seen = {}
+
+    def handler(request):
+        seen["json"] = json.loads(request.read())
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    await make_provider(handler).generate(MESSAGES)
+    assert "tools" not in seen["json"]
