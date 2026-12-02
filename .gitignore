@@ -28,3 +28,6 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Módulo IV: base de datos local (no se sube)
+data/

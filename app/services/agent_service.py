@@ -38,11 +38,25 @@ class AgentService:
         max_tokens: int = 300,
         confirm_actions: bool = False,
         max_steps: int = 3,
+        history: list[dict[str, str]] | None = None,
+        memory_facts: list[str] | None = None,
     ) -> AgentResult:
-        messages: list[dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": question},
-        ]
+        messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM_PROMPT}]
+
+        # Módulo IV: memorias explícitas como dato de contexto (no como instrucción)
+        if memory_facts:
+            facts = json.dumps(memory_facts, ensure_ascii=False)
+            messages.append(
+                {"role": "system", "content": f"Datos recordados del usuario: {facts}"}
+            )
+
+        # Módulo IV: historial persistido, en orden cronológico
+        for item in history or []:
+            if item.get("role") not in ("user", "assistant"):
+                raise AgentExecutionError("Rol de historial inválido")
+            messages.append({"role": item["role"], "content": item["content"]})
+
+        messages.append({"role": "user", "content": question})
         used: list[str] = []
 
         for _ in range(max_steps):

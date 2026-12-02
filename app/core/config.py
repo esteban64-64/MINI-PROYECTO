@@ -13,6 +13,8 @@ class Settings:
     openrouter_base_url: str
     openrouter_timeout: float
     openrouter_disable_reasoning: bool
+    memory_db_path: str
+    max_context_messages: int
 
 
 def get_settings() -> Settings:
@@ -26,4 +28,8 @@ def get_settings() -> Settings:
         openrouter_disable_reasoning=os.getenv(
             "OPENROUTER_DISABLE_REASONING", "false"
         ).lower() in ("1", "true", "yes"),
+        # Módulo IV: archivo SQLite donde persisten conversaciones y memorias
+        memory_db_path=os.getenv("MEMORY_DB_PATH", "data/conversations.db"),
+        # Cuántos mensajes previos se envían al LLM como contexto
+        max_context_messages=int(os.getenv("MAX_CONTEXT_MESSAGES", "8")),
     )
