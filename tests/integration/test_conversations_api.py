@@ -158,6 +158,9 @@ async def test_p17_p18_write_tool_needs_confirmation(client, db_path, monkeypatc
     await client.post(f"{BASE}/{cid}/messages", json={"question": "Crea una tarea", "confirm_actions": True})
     assert len(functions.TASKS) == 1
 
+    tasks = (await client.get("/api/v1/tasks")).json()
+    assert [t["title"] for t in tasks] == ["Estudiar FastAPI"]
+
 
 async def test_delete_conversation(client, db_path):
     use(db_path, [])

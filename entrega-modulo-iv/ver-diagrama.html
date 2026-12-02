@@ -1,0 +1,105 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Diagrama de secuencia</title>
+<style>body{background:#fff;margin:16px;font-family:sans-serif} #err{color:#b00;white-space:pre-wrap}
+button{font-size:16px;padding:8px 16px;margin-bottom:12px;cursor:pointer}</style></head>
+<body>
+<button id="png">Descargar diagrama-secuencia.png</button>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    actor U as Usuario / Swagger
+    participant API as api/conversations.py&lt;br/&gt;send_message()
+    participant CS as services/conversation_service.py&lt;br/&gt;ConversationService
+    participant G as guardrails/service.py&lt;br/&gt;GuardrailService
+    participant R as memory/repository.py&lt;br/&gt;MemoryRepository
+    participant DB as SQLite&lt;br/&gt;data/conversations.db
+    participant AG as services/agent_service.py&lt;br/&gt;AgentService
+    participant P as providers/openrouter.py&lt;br/&gt;OpenRouterProvider
+    participant OR as OpenRouter (externo)
+    participant T as tools/registry.py&lt;br/&gt;execute_tool()
+
+    U-&gt;&gt;API: POST /api/v1/conversations/{id}/messages&lt;br/&gt;{question: &quot;Según mi disponibilidad, ¿cuántas horas&lt;br/&gt;puedo estudiar durante 5 días...?&quot;, confirm_actions, max_steps}
+    Note over API: FastAPI valida UUID y ConversationReplyRequest (Pydantic).&lt;br/&gt;Si falla → 422 sin llamar al servicio
+    API-&gt;&gt;CS: await reply(id, question, temperature, top_p,&lt;br/&gt;max_tokens, confirm_actions, max_steps)
+    CS-&gt;&gt;R: conversation_exists(id)
+    R-&gt;&gt;DB: SELECT 1 FROM conversations WHERE id = ?
+    DB--&gt;&gt;R: fila / nada
+
+    alt La conversación no existe
+        R--&gt;&gt;CS: False
+        CS--&gt;&gt;API: raise ConversationNotFound
+        API--&gt;&gt;U: 404 {&quot;detail&quot;: &quot;Conversación no encontrada&quot;}
+    else La conversación existe
+        R--&gt;&gt;CS: True
+        CS-&gt;&gt;G: check_input(question)
+        alt Guardrail bloquea la entrada
+            G--&gt;&gt;CS: raise GuardrailViolation
+            CS--&gt;&gt;API: propaga la excepción (no se guarda nada, no se llama al LLM)
+            API--&gt;&gt;U: 422 {&quot;detail&quot;: &quot;Solicitud bloqueada por la política del laboratorio&quot;}
+        else Entrada permitida
+            G--&gt;&gt;CS: safe_question
+            CS-&gt;&gt;R: list_messages(id, limit=8)
+            R-&gt;&gt;DB: SELECT role, content FROM messages ... ORDER BY id DESC LIMIT 8
+            DB--&gt;&gt;R: últimos mensajes
+            R--&gt;&gt;CS: history (orden cronológico)
+            CS-&gt;&gt;R: list_memories(id)
+            R-&gt;&gt;DB: SELECT id, fact FROM memories WHERE conversation_id = ?
+            R--&gt;&gt;CS: facts
+            CS-&gt;&gt;AG: await ask(safe_question, history, memory_facts, confirm_actions, max_steps)
+            Note over AG: messages = [system, memorias, historial..., user]
+
+            loop Ronda 1..max_steps (termina cuando el LLM responde sin tool_calls)
+                AG-&gt;&gt;P: await complete_with_tools(messages, tool_definitions())
+                P-&gt;&gt;OR: POST /chat/completions (httpx, Bearer API key)
+                OR--&gt;&gt;P: choices[0].message
+                P--&gt;&gt;AG: ToolCompletion(message, model, finish_reason)
+                alt El LLM solicita una herramienta
+                    AG-&gt;&gt;T: execute_tool(&quot;calculate_study_hours&quot;,&lt;br/&gt;&#x27;{&quot;hours_per_day&quot;: 2, &quot;days&quot;: 5}&#x27;, confirm_actions)
+                    Note over T: valida nombre en REGISTRY, permiso de escritura&lt;br/&gt;y argumentos con HoursArgs (Pydantic)
+                    T--&gt;&gt;AG: {&quot;ok&quot;: true, &quot;data&quot;: {&quot;total_hours&quot;: 10}}
+                    Note over AG: agrega assistant(tool_calls) + tool(resultado)&lt;br/&gt;a messages y continúa a la siguiente ronda
+                else El LLM responde directamente
+                    AG--&gt;&gt;CS: AgentResult(answer, model, tools_used)
+                end
+            end
+            Note over AG,API: Si se agota max_steps (AgentExecutionError) o falla OpenRouter&lt;br/&gt;(LLMProviderError) → 502 y no se guarda nada
+
+            CS-&gt;&gt;G: check_output(answer)
+            alt Guardrail bloquea la salida (posible secreto)
+                G--&gt;&gt;CS: raise OutputGuardrailViolation
+                CS--&gt;&gt;API: propaga la excepción (no se guarda nada)
+                API--&gt;&gt;U: 502 {&quot;detail&quot;: &quot;Respuesta bloqueada por guardrails&quot;}
+            else Salida permitida
+                G--&gt;&gt;CS: safe_answer
+                CS-&gt;&gt;R: save_turn(id, safe_question, safe_answer)
+                R-&gt;&gt;DB: INSERT messages (user) + INSERT messages (assistant)&lt;br/&gt;en UNA transacción
+                CS--&gt;&gt;API: (AgentResult, len(history))
+                API--&gt;&gt;U: 200 {conversation_id, answer, model,&lt;br/&gt;tools_used, context_messages}
+            end
+        end
+    end
+</div><div id="err"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:false, theme:"default", sequence:{showSequenceNumbers:true, useMaxWidth:false}});
+mermaid.run().then(()=>document.title="OK").catch(e=>{document.getElementById("err").textContent=String(e);document.title="ERROR"});
+function toPng(scale) {
+  const svg = document.querySelector(".mermaid svg");
+  const box = svg.getBBox();
+  const w = Math.ceil(svg.viewBox.baseVal.width || box.width), h = Math.ceil(svg.viewBox.baseVal.height || box.height);
+  const clone = svg.cloneNode(true);
+  clone.setAttribute("width", w); clone.setAttribute("height", h);
+  const data = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  return new Promise((ok, fail) => {
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = w*scale; c.height = h*scale;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
+      ctx.scale(scale, scale); ctx.drawImage(img, 0, 0); ok(c.toDataURL("image/png"));
+    };
+    img.onerror = fail;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(data);
+  });
+}
+document.getElementById("png").onclick = async () => {
+  const a = document.createElement("a"); a.href = await toPng(2); a.download = "diagrama-secuencia.png"; a.click();
+};
+</script></body></html>

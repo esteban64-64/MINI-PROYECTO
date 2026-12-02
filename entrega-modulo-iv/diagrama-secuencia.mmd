@@ -1,0 +1,73 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuario / Swagger
+    participant API as api/conversations.py<br/>send_message()
+    participant CS as services/conversation_service.py<br/>ConversationService
+    participant G as guardrails/service.py<br/>GuardrailService
+    participant R as memory/repository.py<br/>MemoryRepository
+    participant DB as SQLite<br/>data/conversations.db
+    participant AG as services/agent_service.py<br/>AgentService
+    participant P as providers/openrouter.py<br/>OpenRouterProvider
+    participant OR as OpenRouter (externo)
+    participant T as tools/registry.py<br/>execute_tool()
+
+    U->>API: POST /api/v1/conversations/{id}/messages<br/>{question: "Según mi disponibilidad, ¿cuántas horas<br/>puedo estudiar durante 5 días...?", confirm_actions, max_steps}
+    Note over API: FastAPI valida UUID y ConversationReplyRequest (Pydantic).<br/>Si falla → 422 sin llamar al servicio
+    API->>CS: await reply(id, question, temperature, top_p,<br/>max_tokens, confirm_actions, max_steps)
+    CS->>R: conversation_exists(id)
+    R->>DB: SELECT 1 FROM conversations WHERE id = ?
+    DB-->>R: fila / nada
+
+    alt La conversación no existe
+        R-->>CS: False
+        CS-->>API: raise ConversationNotFound
+        API-->>U: 404 {"detail": "Conversación no encontrada"}
+    else La conversación existe
+        R-->>CS: True
+        CS->>G: check_input(question)
+        alt Guardrail bloquea la entrada
+            G-->>CS: raise GuardrailViolation
+            CS-->>API: propaga la excepción (no se guarda nada, no se llama al LLM)
+            API-->>U: 422 {"detail": "Solicitud bloqueada por la política del laboratorio"}
+        else Entrada permitida
+            G-->>CS: safe_question
+            CS->>R: list_messages(id, limit=8)
+            R->>DB: SELECT role, content FROM messages ... ORDER BY id DESC LIMIT 8
+            DB-->>R: últimos mensajes
+            R-->>CS: history (orden cronológico)
+            CS->>R: list_memories(id)
+            R->>DB: SELECT id, fact FROM memories WHERE conversation_id = ?
+            R-->>CS: facts
+            CS->>AG: await ask(safe_question, history, memory_facts, confirm_actions, max_steps)
+            Note over AG: messages = [system, memorias, historial..., user]
+
+            loop Ronda 1..max_steps (termina cuando el LLM responde sin tool_calls)
+                AG->>P: await complete_with_tools(messages, tool_definitions())
+                P->>OR: POST /chat/completions (httpx, Bearer API key)
+                OR-->>P: choices[0].message
+                P-->>AG: ToolCompletion(message, model, finish_reason)
+                alt El LLM solicita una herramienta
+                    AG->>T: execute_tool("calculate_study_hours",<br/>'{"hours_per_day": 2, "days": 5}', confirm_actions)
+                    Note over T: valida nombre en REGISTRY, permiso de escritura<br/>y argumentos con HoursArgs (Pydantic)
+                    T-->>AG: {"ok": true, "data": {"total_hours": 10}}
+                    Note over AG: agrega assistant(tool_calls) + tool(resultado)<br/>a messages y continúa a la siguiente ronda
+                else El LLM responde directamente
+                    AG-->>CS: AgentResult(answer, model, tools_used)
+                end
+            end
+            Note over AG,API: Si se agota max_steps (AgentExecutionError) o falla OpenRouter<br/>(LLMProviderError) → 502 y no se guarda nada
+
+            CS->>G: check_output(answer)
+            alt Guardrail bloquea la salida (posible secreto)
+                G-->>CS: raise OutputGuardrailViolation
+                CS-->>API: propaga la excepción (no se guarda nada)
+                API-->>U: 502 {"detail": "Respuesta bloqueada por guardrails"}
+            else Salida permitida
+                G-->>CS: safe_answer
+                CS->>R: save_turn(id, safe_question, safe_answer)
+                R->>DB: INSERT messages (user) + INSERT messages (assistant)<br/>en UNA transacción
+                CS-->>API: (AgentResult, len(history))
+                API-->>U: 200 {conversation_id, answer, model,<br/>tools_used, context_messages}
+            end
+        end
+    end
