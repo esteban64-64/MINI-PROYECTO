@@ -14,6 +14,10 @@ router = APIRouter(prefix="/api/v1", tags=["chat"])
 
 
 def build_provider() -> OpenRouterProvider:
+    """Crea el cliente de OpenRouter con los datos del .env.
+
+    Lo reutilizan los tres módulos: chat (I), agente (III) y conversaciones (IV).
+    """
     settings = get_settings()
     return OpenRouterProvider(
         api_key=settings.openrouter_api_key,

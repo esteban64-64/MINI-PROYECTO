@@ -1,3 +1,8 @@
+# ============================================================================
+# CAPA: Agente (Módulo III, ampliado en el Módulo IV)
+# Arma la lista de mensajes para el LLM y controla el ciclo:
+# LLM pide herramienta → se ejecuta → LLM responde.
+# ============================================================================
 import json
 from dataclasses import dataclass
 from typing import Any
@@ -5,6 +10,7 @@ from typing import Any
 from app.providers.base import ToolCallingProvider
 from app.tools.registry import execute_tool, tool_definitions
 
+# Instrucciones fijas que el LLM recibe primero en cada petición
 SYSTEM_PROMPT = (
     "Eres un asistente educativo. "
     "Responde en español. "
@@ -20,6 +26,7 @@ class AgentExecutionError(Exception):
 
 @dataclass(frozen=True)
 class AgentResult:
+    """Lo que el agente entrega al servicio: respuesta, modelo y herramientas pedidas."""
     answer: str
     model: str
     tools_used: list[str]
@@ -27,6 +34,7 @@ class AgentResult:
 
 class AgentService:
     def __init__(self, provider: ToolCallingProvider):
+        # provider = OpenRouterProvider en producción, FakeToolProvider en los tests
         self.provider = provider
 
     async def ask(
@@ -41,6 +49,8 @@ class AgentService:
         history: list[dict[str, str]] | None = None,
         memory_facts: list[str] | None = None,
     ) -> AgentResult:
+        # --- 1. Armar la lista de mensajes que verá el LLM ---
+        # Orden: [instrucciones] + [memorias] + [historial] + [pregunta actual]
         messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM_PROMPT}]
 
         # Módulo IV: memorias explícitas como dato de contexto (no como instrucción)
@@ -57,9 +67,11 @@ class AgentService:
             messages.append({"role": item["role"], "content": item["content"]})
 
         messages.append({"role": "user", "content": question})
-        used: list[str] = []
+        used: list[str] = []  # se convierte en "tools_used" de la respuesta
 
+        # --- 2. Ciclo (loop del diagrama): como máximo max_steps rondas con el LLM ---
         for _ in range(max_steps):
+            # Llamada a OpenRouter: se le envían los mensajes y la lista de herramientas disponibles
             completion = await self.provider.complete_with_tools(
                 messages=messages,
                 tools=tool_definitions(),
@@ -68,12 +80,14 @@ class AgentService:
                 max_tokens=max_tokens,
             )
             response = completion.message
-            calls = response.get("tool_calls") or []
+            calls = response.get("tool_calls") or []  # ¿el LLM pidió herramientas?
 
             if not isinstance(calls, list):
                 raise AgentExecutionError("Lista de herramientas inválida")
 
+            # --- 2a. Camino "el LLM solicita una herramienta" ---
             if calls:
+                # Se guarda en la conversación lo que pidió el LLM...
                 messages.append(
                     {
                         "role": "assistant",
@@ -83,8 +97,10 @@ class AgentService:
                 )
                 for call in calls:
                     name, arguments = self._parse_call(call)
+                    # ...el Registry decide si se ejecuta (permisos, argumentos) — P16/P17/P18
                     result = execute_tool(name, arguments, confirm_actions=confirm_actions)
-                    used.append(name)
+                    used.append(name)  # se anota aunque haya sido DENEGADA (P17)
+                    # ...y el resultado vuelve al LLM como mensaje "tool"
                     messages.append(
                         {
                             "role": "tool",
@@ -92,8 +108,9 @@ class AgentService:
                             "content": json.dumps(result, ensure_ascii=False),
                         }
                     )
-                continue
+                continue  # otra ronda: el LLM ahora ve el resultado de la herramienta
 
+            # --- 2b. Camino "el LLM responde directamente" → fin del ciclo ---
             content = response.get("content")
             if not isinstance(content, str) or not content.strip():
                 if completion.finish_reason == "length":
@@ -104,10 +121,15 @@ class AgentService:
 
             return AgentResult(answer=content, model=completion.model, tools_used=used)
 
+        # Si se acabaron las rondas y el LLM sigue pidiendo herramientas → 502
         raise AgentExecutionError("Límite de rondas alcanzado")
 
     @staticmethod
     def _parse_call(call: Any) -> tuple[str, str]:
+        """Revisa que la petición de herramienta del LLM tenga la forma esperada.
+
+        Devuelve (nombre, argumentos_en_texto_JSON). Si viene mal formada → error.
+        """
         if not isinstance(call, dict) or not isinstance(call.get("id"), str) or not call["id"]:
             raise AgentExecutionError("Tool call inválida")
 

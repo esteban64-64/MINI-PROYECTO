@@ -1,3 +1,8 @@
+# ============================================================================
+# CAPA: Proveedor LLM (Módulo I, ampliado en el III)
+# Único archivo que conoce la API key y la URL de OpenRouter. Envía el JSON
+# por HTTP (httpx) y devuelve la respuesta del modelo. Aquí se GASTAN tokens.
+# ============================================================================
 from typing import Any
 
 import httpx
@@ -33,13 +38,16 @@ class OpenRouterProvider:
         max_tokens: int,
         tools: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
+        """Hace la petición HTTP real a OpenRouter y devuelve el JSON de respuesta."""
         if not self.api_key:
             raise LLMProviderError("No se configuró OPENROUTER_API_KEY")
 
+        # La API key viaja solo en esta cabecera; nunca se imprime ni se devuelve
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
         }
+        # Cuerpo que entiende OpenRouter (formato "chat completions")
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
@@ -52,6 +60,7 @@ class OpenRouterProvider:
             # Evita que los modelos de razonamiento gasten max_tokens antes de responder
             payload["reasoning"] = {"enabled": False}
         if tools is not None:
+            # Módulo III: lista de herramientas que el modelo PUEDE pedir; "auto" = él decide
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
 
@@ -59,14 +68,17 @@ class OpenRouterProvider:
             async with httpx.AsyncClient(
                 timeout=self.timeout, transport=self.transport
             ) as client:
+                # POST https://openrouter.ai/api/v1/chat/completions
                 response = await client.post(
                     f"{self.base_url}/chat/completions",
                     headers=headers,
                     json=payload,
                 )
-                response.raise_for_status()
+                response.raise_for_status()  # 4xx/5xx (p. ej. 429 límite) → HTTPStatusError
                 return response.json()
 
+        # Todos los errores se convierten en LLMProviderError con mensajes FIJOS
+        # (sin la clave ni el cuerpo del proveedor). La API los traduce a 502.
         except httpx.TimeoutException as exc:
             raise LLMProviderError("Tiempo de espera agotado") from exc
 
@@ -79,6 +91,7 @@ class OpenRouterProvider:
 
     @staticmethod
     def _first_choice(data: Any) -> dict[str, Any]:
+        """Saca la primera respuesta (choices[0]) y verifica que tenga la forma esperada."""
         try:
             choice = data["choices"][0]
             if not isinstance(choice["message"], dict):
@@ -94,6 +107,7 @@ class OpenRouterProvider:
         top_p: float = 1.0,
         max_tokens: int = 300,
     ) -> LLMResult:
+        """Módulo I (/api/v1/chat): respuesta de texto simple, sin herramientas."""
         data = await self._request(messages, temperature, top_p, max_tokens)
         choice = self._first_choice(data)
         content = choice["message"].get("content")
@@ -116,10 +130,14 @@ class OpenRouterProvider:
         top_p: float = 1.0,
         max_tokens: int = 300,
     ) -> ToolCompletion:
+        """Módulos III y IV: lo usa AgentService en cada ronda del ciclo.
+
+        La respuesta puede traer texto final o "tool_calls" (peticiones de herramientas).
+        """
         data = await self._request(messages, temperature, top_p, max_tokens, tools=tools)
         choice = self._first_choice(data)
         return ToolCompletion(
             message=choice["message"],
-            model=data.get("model") or self.model,
+            model=data.get("model") or self.model,  # el modelo que realmente respondió
             finish_reason=choice.get("finish_reason"),
         )

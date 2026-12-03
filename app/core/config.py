@@ -3,11 +3,15 @@ from dataclasses import dataclass
 
 from dotenv import load_dotenv
 
+# Lee el archivo .env y carga sus variables (API key, modelo, ruta de la base...).
+# El .env NUNCA se sube a Git (está en .gitignore).
 load_dotenv()
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True)  # frozen = no se puede modificar después de crearla
 class Settings:
+    """Toda la configuración del proyecto en un solo lugar."""
+
     openrouter_api_key: str
     openrouter_model: str
     openrouter_base_url: str
